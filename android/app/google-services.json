@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "31889838798",
+    "project_id": "fly-buy-b3a18",
+    "storage_bucket": "fly-buy-b3a18.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:31889838798:android:bfa2f397114bb52550769f",
+        "android_client_info": {
+          "package_name": "com.example.fly_buy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "31889838798-3cjjedaa04j85sos98r8gque6qp8al7i.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzYcq6KWT3Hkk9fV-2JDPmoK7fGwr-6Ik"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "31889838798-3cjjedaa04j85sos98r8gque6qp8al7i.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
