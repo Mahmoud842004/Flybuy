@@ -198,6 +198,8 @@ class _AppdrawerState extends State<Appdrawer> {
                 if (result.runtimeType == String) {
                   ScaffoldMessenger.of(context)
                       .showSnackBar(SnackBar(content: Text(result)));
+                }else{
+                  Navigator.pop(context);
                 }
               },
               title: Text(

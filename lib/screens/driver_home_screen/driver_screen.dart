@@ -73,6 +73,7 @@ class _DriverhomescreenState extends State<Driverhomescreen> {
                           ),
                           itemBuilder: (context, index) {
                             return Orderbox(
+                              openmap: false,
                               size: widget.size,
                               theorder: orderlist[index],
                               orderid: orderlist[index].id,

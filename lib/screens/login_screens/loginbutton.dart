@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fly_buy/models/models.dart';
+import 'package:fly_buy/screens/wholescreen.dart';
 import 'package:fly_buy/services/services.dart';
 import 'dart:io';
 
@@ -57,17 +58,16 @@ class _LoginbuttonState extends State<Loginbutton> {
               return;
             }
             users = Users(
-              name: widget.name.text,
-              phone: widget.phone.text,
-              isavalable: false,
-              iscomp: widget.email.text == 'bodyashhegab@gmail.com' &&
-                      widget.password.text == 'shothgg78'
-                  ? true
-                  : false,
-              isdriver: widget.isdriver ?? false,
-              orderlist: [],
-              location: widget.isdriver?LatLng(0, 0):null
-            );
+                name: widget.name.text,
+                phone: widget.phone.text,
+                isavalable: false,
+                iscomp: widget.email.text == 'bodyashhegab@gmail.com' &&
+                        widget.password.text == 'shothgg78'
+                    ? true
+                    : false,
+                isdriver: widget.isdriver ?? false,
+                orderlist: [],
+                location: widget.isdriver ? LatLng(0, 0) : null);
             setState(() {
               isloading = true;
             });
@@ -95,9 +95,11 @@ class _LoginbuttonState extends State<Loginbutton> {
               ),
             );
           } else {
-            if (widget.phone != null) {
-              Navigator.pop(context);
-            }
+            Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
+              builder: (context) {
+                return Wholescreen();
+              },
+            ), (route) => false);
           }
         }
       },

@@ -18,6 +18,8 @@ class Signinwithgooglebotton extends StatelessWidget {
               duration: Duration(milliseconds: 1500),
             ),
           );
+        }else{
+          Navigator.pop(context);
         }
       },
       child: Container(
