@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:fly_buy/main.dart';
 import 'package:fly_buy/models/models.dart';
-import 'package:fly_buy/screens/wholescreen.dart';
 import 'package:fly_buy/services/services.dart';
 import 'dart:io';
 
@@ -97,7 +97,7 @@ class _LoginbuttonState extends State<Loginbutton> {
           } else {
             Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
               builder: (context) {
-                return Wholescreen();
+                return MyApp();
               },
             ), (route) => false);
           }

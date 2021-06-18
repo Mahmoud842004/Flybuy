@@ -9,7 +9,7 @@ class Cartlistnavigationbar extends StatelessWidget {
   String gettotalprice(List<Products> cartlist) {
     var totalprice = 0.0;
     for (var item in cartlist) {
-      totalprice += item.getprice();
+      totalprice += item.getprice()*item.count;
     }
     return totalprice.toString();
   }

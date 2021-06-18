@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:fly_buy/main.dart';
 import 'package:fly_buy/screens/user_home_screen/userdrawer/userdatatile.dart';
 import 'package:fly_buy/screens/wholescreen.dart';
 import 'package:fly_buy/services/services.dart';
@@ -198,8 +199,12 @@ class _AppdrawerState extends State<Appdrawer> {
                 if (result.runtimeType == String) {
                   ScaffoldMessenger.of(context)
                       .showSnackBar(SnackBar(content: Text(result)));
-                }else{
-                  Navigator.pop(context);
+                } else {
+                  Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(
+                    builder: (context) {
+                      return MyApp();
+                    },
+                  ), (route) => false);
                 }
               },
               title: Text(
