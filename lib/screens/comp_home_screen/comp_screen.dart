@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'comp_screen_export.dart';
 import 'package:fly_buy/services/auth.dart';
 import 'package:fly_buy/services/database.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 
+import 'comp_screen_export.dart';
+
 class Comphomescreen extends StatefulWidget {
   final Size size;
-  Comphomescreen({@required this.size});
+ const Comphomescreen({@required this.size});
 
   @override
   _ComphomescreenState createState() => _ComphomescreenState();

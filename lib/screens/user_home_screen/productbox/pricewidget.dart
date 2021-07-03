@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:fly_buy/models/models.dart';
 
 class Pricewidget extends StatelessWidget {
-  Pricewidget({
+  const Pricewidget({
     @required this.size,
     @required this.product,
     this.inproductscreen = false,
   });
 
-  Pricewidget.productscreen(
+ const Pricewidget.productscreen(
       {@required this.size,
       @required this.product,
       this.inproductscreen = true});
@@ -41,15 +41,13 @@ class Pricewidget extends StatelessWidget {
               fontSize: inproductscreen ? 30 : 15,
             ),
           ),
-          product.discount!=0
-              ? Text(
+          if (product.discount!=0) Text(
                   '${product.discount} %',
                   style: TextStyle(
                     color: Colors.red[400],
                     fontSize: 15,
                   ),
-                )
-              : SizedBox.shrink(),
+                ) else const SizedBox.shrink(),
         ],
       ),
     );

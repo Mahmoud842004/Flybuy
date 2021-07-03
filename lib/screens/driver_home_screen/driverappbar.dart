@@ -8,13 +8,14 @@ class Driverappbar extends StatelessWidget with PreferredSizeWidget {
   final Users driver;
   Driverappbar(
       {@required this.size, @required this.orderlist, @required this.driver});
+  @override
   Size get preferredSize => Size.fromHeight(size.height * 0.08);
   @override
   Widget build(BuildContext context) {
     return AppBar(
       actions: [
         IconButton(
-            icon: Icon(Icons.map),
+            icon: const Icon(Icons.map),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(

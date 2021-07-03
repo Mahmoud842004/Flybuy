@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class Logintextfield extends StatelessWidget {
-  Logintextfield({
+ const Logintextfield({
     @required this.size,
     @required this.controller,
     @required this.stringlenght,
@@ -15,10 +15,9 @@ class Logintextfield extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: size.width * 0.9,
       child: TextFormField(
-        autofocus: false,
         decoration: InputDecoration(
           hintText: string,
           hintStyle: TextStyle(
@@ -27,7 +26,7 @@ class Logintextfield extends StatelessWidget {
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 1.0),
+            borderSide: BorderSide(color: Theme.of(context).primaryColor),
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),

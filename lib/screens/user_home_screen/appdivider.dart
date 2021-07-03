@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class Appdivider extends StatelessWidget {
-   Appdivider({
+  const Appdivider({
     @required this.size,
   });
 

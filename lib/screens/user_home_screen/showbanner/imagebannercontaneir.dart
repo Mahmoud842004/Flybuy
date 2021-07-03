@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class Imagebanner extends StatefulWidget {
   final String imagename;
 
-  Imagebanner({@required this.imagename});
+ const Imagebanner({@required this.imagename});
 
   @override
   _ImagebannerState createState() => _ImagebannerState();

@@ -7,7 +7,7 @@ class Appcircularprogress extends StatelessWidget {
     return CircularProgressIndicator(
       backgroundColor: Theme.of(context).primaryColorLight,
       valueColor: AlwaysStoppedAnimation<Color>(
-        (Theme.of(context).primaryColor),
+        Theme.of(context).primaryColor,
       ),
     );
   }

@@ -4,7 +4,7 @@ import 'package:fly_buy/services/services.dart';
 import 'allorderscreen.dart';
 
 class Driverbox extends StatefulWidget {
-  Driverbox({@required this.size, @required this.driver, this.onmap = false});
+ const Driverbox({@required this.size, @required this.driver, this.onmap = false});
   final Size size;
   final Users driver;
   final bool onmap;
@@ -53,7 +53,6 @@ class _DriverboxState extends State<Driverbox> {
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: Colors.grey[350],
-            width: 1,
           ),
         ),
         child: Column(
@@ -73,7 +72,7 @@ class _DriverboxState extends State<Driverbox> {
                       radius: 20,
                       backgroundImage: NetworkImage(imageurl),
                     )
-                  : CircleAvatar(
+                  :const CircleAvatar(
                       radius: 20,
                       backgroundColor: Colors.grey,
                     ),

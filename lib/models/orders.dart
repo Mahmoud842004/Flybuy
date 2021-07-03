@@ -24,4 +24,5 @@ class Orders {
     @required this.timestamp,
     @required this.items,
   });
+
 }

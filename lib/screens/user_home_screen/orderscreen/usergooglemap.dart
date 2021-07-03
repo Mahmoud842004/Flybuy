@@ -7,7 +7,7 @@ import 'package:fly_buy/services/database.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class Usergooglemap extends StatefulWidget {
-  Usergooglemap({@required this.order, @required this.size});
+ const Usergooglemap({@required this.order, @required this.size});
   final Orders order;
   final Size size;
 
@@ -21,9 +21,9 @@ class _UsergooglemapState extends State<Usergooglemap> {
   BitmapDescriptor drivericon;
   Users driver;
 
-  void setdrivericon() async {
-    var icon = await BitmapDescriptor.fromAssetImage(
-        ImageConfiguration(), 'lib/assets/drivericon.jpg');
+  Future<void> setdrivericon() async {
+    final icon = await BitmapDescriptor.fromAssetImage(
+        const ImageConfiguration(), 'lib/assets/drivericon.jpg');
     if (mounted) {
       setState(() {
         drivericon = icon;
@@ -86,34 +86,28 @@ class _UsergooglemapState extends State<Usergooglemap> {
               target: widget.order.location,
               zoom: 18,
             ),
-            markers: [
+            markers: {
               Marker(
                 markerId: MarkerId('order location'),
                 position: widget.order.location,
-                icon: BitmapDescriptor.defaultMarker,
               ),
-              driver != null
-                  ? Marker(
+              if (driver != null) Marker(
                       markerId: MarkerId('driver location'),
                       position: driver.location,
                       icon: drivericon,
-                    )
-                  : Marker(
+                    ) else Marker(
                       markerId: MarkerId('driver location'),
-                      position: LatLng(0, 0),
                       icon: drivericon,
                     ),
-            ].toSet(),
+            },
           ),
-          driver != null
-              ? Positioned(
+          if (driver != null) Positioned(
                   bottom: widget.size.height * 0.03,
                   left: widget.size.width * 0.1,
                   right: widget.size.width * 0.1,
                   child:
                       Driverbox(size: widget.size, driver: driver, onmap: true),
-                )
-              : SizedBox.shrink(),
+                ) else const SizedBox.shrink(),
         ],
       ),
     );

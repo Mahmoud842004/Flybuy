@@ -3,19 +3,19 @@ import 'package:fly_buy/services/auth.dart';
 
 class Signinwithgooglebotton extends StatelessWidget {
   final Size size;
-  Signinwithgooglebotton({@required this.size});
+ const Signinwithgooglebotton({@required this.size});
 
   @override
   Widget build(BuildContext context) {
-    precacheImage(AssetImage('lib/assets/google.jpg'), context);
+    precacheImage(const AssetImage('lib/assets/google.jpg'), context);
     return GestureDetector(
       onTap: () async {
-        var result = await Auth().signinwithgoogle();
+        final result = await Auth().signinwithgoogle();
         if (result.runtimeType == String) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(result),
-              duration: Duration(milliseconds: 1500),
+              duration:const Duration(milliseconds: 1500),
             ),
           );
         }else{

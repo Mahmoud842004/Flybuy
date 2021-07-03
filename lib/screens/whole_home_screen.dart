@@ -7,14 +7,14 @@ import 'package:provider/provider.dart';
 
 class Wholehomescreen extends StatelessWidget {
   final Size size;
-  Wholehomescreen({@required this.size});
+ const Wholehomescreen({@required this.size});
 
   @override
   Widget build(BuildContext context) {
-    var userprovider = Provider.of<Users>(context);
-    var size = MediaQuery.of(context).size;
+    final userprovider = Provider.of<Users>(context);
+    final size = MediaQuery.of(context).size;
     if (userprovider == null) {
-      return Scaffold(backgroundColor: Colors.white);
+      return const Scaffold(backgroundColor: Colors.white);
     } else {
       if (userprovider.iscomp) {
         return Comphomescreen(size: size);

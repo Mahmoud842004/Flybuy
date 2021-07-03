@@ -7,7 +7,7 @@ class Topproducts extends StatefulWidget {
   final Size size;
   final List<Products> productlist;
   final Users userdata;
-  Topproducts(
+ const Topproducts(
       {@required this.size, @required this.productlist, @required this.userdata});
 
   @override

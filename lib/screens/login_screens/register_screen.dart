@@ -8,7 +8,7 @@ class Registerscreen extends StatefulWidget {
   final Size size;
   final bool isdriver;
 
-  Registerscreen({@required this.size, @required this.isdriver});
+  const Registerscreen({@required this.size, @required this.isdriver});
 
   @override
   _RegisterscreenState createState() => _RegisterscreenState();
@@ -27,26 +27,24 @@ class _RegisterscreenState extends State<Registerscreen> {
 
   @override
   Widget build(BuildContext context) {
-    var loginimagestate = Provider.of<Loginimagestate>(context);
+    final loginimagestate = Provider.of<Loginimagestate>(context);
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: SafeArea(
           child: Form(
             key: formkey,
-            child: Container(
+            child: SizedBox(
               width: widget.size.width,
               height: widget.size.height,
               child: Column(
                 children: [
                   Loginappbar(size: widget.size, issignin: false),
-                  Hometext( text: 'Register', islogin: true),
-                  widget.isdriver
-                      ? Circleimage(
+                  const Hometext( text: 'Register', islogin: true),
+                  if (widget.isdriver) Circleimage(
                           size: widget.size,
                           loginimagestate: loginimagestate,
-                        )
-                      : SizedBox.shrink(),
+                        ) else const SizedBox.shrink(),
                   SizedBox(height: widget.size.height * 0.05),
                   Logintextfield(
                     size: widget.size,

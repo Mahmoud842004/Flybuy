@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class Loginimagestate with ChangeNotifier {
   File image;
 
-  setimiage(File file) {
+ void setimiage(File file) {
     image = file;
     notifyListeners();
   }

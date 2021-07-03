@@ -7,14 +7,7 @@ class Myappbar extends StatelessWidget with PreferredSizeWidget {
   final String title;
   final Users userdata;
   final bool ishome;
-  final List productsdata;
-  Myappbar.cartlist({
-    @required this.size,
-    this.title = 'Cart List',
-    this.ishome = false,
-    this.userdata,
-    this.productsdata,
-  });
+  final dynamic productsdata;
 
   Myappbar({
     @required this.size,
@@ -22,6 +15,13 @@ class Myappbar extends StatelessWidget with PreferredSizeWidget {
     this.ishome = false,
     @required this.userdata,
     @required this.productsdata,
+  });
+  Myappbar.cartlist({
+    @required this.size,
+    this.title = 'Cart List',
+    this.ishome = false,
+    this.userdata,
+    this.productsdata,
   });
 
   Myappbar.home({

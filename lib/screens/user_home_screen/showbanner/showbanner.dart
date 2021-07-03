@@ -3,7 +3,7 @@ import 'package:fly_buy/screens/user_home_screen/showbanner/imagebannercontaneir
 
 class Showbanner extends StatefulWidget {
   final Size size;
-  Showbanner({@required this.size});
+  const Showbanner({@required this.size});
 
   @override
   _ShowbannerState createState() => _ShowbannerState();
@@ -20,9 +20,7 @@ class _ShowbannerState extends State<Showbanner> {
   List pageviewnumbers = [0, 1, 2];
   @override
   void initState() {
-    controller = PageController(
-      initialPage: 0,
-    );
+    controller = PageController();
     pagenumber = 0;
     super.initState();
   }

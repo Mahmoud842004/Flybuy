@@ -29,7 +29,7 @@ class _ProductactionbuttonState extends State<Productactionbutton> {
         setState(() {
           isloading = true;
         });
-        var result = await Database().addtocartlist(
+        final result = await Database().addtocartlist(
           widget.product,
           widget.userid,
           widget.count,
@@ -46,7 +46,7 @@ class _ProductactionbuttonState extends State<Productactionbutton> {
         });
       },
       child: isloading
-          ? Container(
+          ? SizedBox(
               width: widget.size.width * 0.057,
               height: widget.size.height * 0.029,
               child: CircularProgressIndicator(

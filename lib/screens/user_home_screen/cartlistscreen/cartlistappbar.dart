@@ -38,30 +38,27 @@ class _CartlistappbarState extends State<Cartlistappbar> {
         ),
       ),
       actions: [
-        isloading
-            ? JumpingDotsProgressIndicator(
+        if (isloading) JumpingDotsProgressIndicator(
                 dotSpacing: 3,
                 color: Theme.of(context).primaryColorLight,
                 fontSize: 30,
-                numberOfDots: 3,
                 milliseconds: 150,
-              )
-            : IconButton(
+              ) else IconButton(
                 icon: Icon(Icons.shopping_bag_rounded,
                     color: Theme.of(context).primaryColorLight),
                 onPressed: () async {
-                  if (widget.cartlist.length != 0 || widget.cartlist != null) {
+                  if (widget.cartlist.isNotEmpty || widget.cartlist != null) {
                     setState(() {
                       isloading = true;
                     });
                     int items = 0;
-                    for (var item in widget.cartlist) {
+                    for (final item in widget.cartlist) {
                       items += item.count;
                     }
-                    String randomstring = randomString(15);
-                    String id = randomstring;
-                    Timestamp timestamp = Timestamp.now();
-                    Orders order = Orders(
+                    final String randomstring = randomString(15);
+                    final String id = randomstring;
+                    final Timestamp timestamp = Timestamp.now();
+                    final Orders order = Orders(
                       id: id,
                       driverid: null,
                       username: widget.userdata.name,
@@ -71,7 +68,7 @@ class _CartlistappbarState extends State<Cartlistappbar> {
                       isdelivering: false,
                       isdelivered: false,
                     );
-                    var result = await Database().makeanorder1(
+                    final result = await Database().makeanorder1(
                       order: order,
                       cartlist: widget.cartlist,
                       userdata: widget.userdata,
@@ -83,7 +80,7 @@ class _CartlistappbarState extends State<Cartlistappbar> {
                         ),
                       );
                     } else {
-                      var value = await Database().afterorder(
+                      final value = await Database().afterorder(
                         userdata: widget.userdata,
                         order: order,
                         cartlist: widget.cartlist,
@@ -96,7 +93,7 @@ class _CartlistappbarState extends State<Cartlistappbar> {
                         );
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
+                          const SnackBar(
                             content: Text('The order has been added'),
                           ),
                         );
@@ -108,7 +105,7 @@ class _CartlistappbarState extends State<Cartlistappbar> {
                     });
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
+                      const SnackBar(
                         content: Text(
                           'There is no items to make an order',
                         ),

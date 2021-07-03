@@ -1,13 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:fly_buy/main.dart';
 import 'package:fly_buy/models/models.dart';
 import 'package:fly_buy/services/services.dart';
-import 'dart:io';
-
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class Loginbutton extends StatefulWidget {
-  Loginbutton({
+  const Loginbutton({
     @required this.formkey,
     @required this.email,
     @required this.password,
@@ -50,7 +50,7 @@ class _LoginbuttonState extends State<Loginbutton> {
           } else {
             if (widget.isdriver && widget.image == null) {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
+                const SnackBar(
                   content: Text('You must put an image'),
                   backgroundColor: Colors.grey,
                 ),
@@ -67,7 +67,7 @@ class _LoginbuttonState extends State<Loginbutton> {
                     : false,
                 isdriver: widget.isdriver ?? false,
                 orderlist: [],
-                location: widget.isdriver ? LatLng(0, 0) : null);
+                location: widget.isdriver ? const LatLng(0, 0) : null);
             setState(() {
               isloading = true;
             });
@@ -84,10 +84,10 @@ class _LoginbuttonState extends State<Loginbutton> {
             });
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                duration: Duration(seconds: 10),
+                duration: const Duration(seconds: 10),
                 content: Text(
                   result,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.black,
                   ),
                 ),
@@ -112,7 +112,7 @@ class _LoginbuttonState extends State<Loginbutton> {
           color: Theme.of(context).accentColor,
         ),
         child: isloading
-            ? Container(
+            ? SizedBox(
                 width: 30,
                 height: 30,
                 child: CircularProgressIndicator(

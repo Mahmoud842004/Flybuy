@@ -4,7 +4,7 @@ import 'package:fly_buy/screens/login_screens/login_screen-exports.dart';
 class Loginappbar extends StatelessWidget {
   final Size size;
   final bool issignin;
-  Loginappbar({@required this.size, @required this.issignin});
+  const Loginappbar({@required this.size, @required this.issignin});
 
   @override
   Widget build(BuildContext context) {

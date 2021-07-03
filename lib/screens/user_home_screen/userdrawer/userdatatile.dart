@@ -4,7 +4,7 @@ import 'package:fly_buy/models/models.dart';
 import 'package:fly_buy/services/services.dart';
 
 class Userdatatile extends StatefulWidget {
-  Userdatatile({@required this.isdriver, @required this.userdata});
+ const Userdatatile({@required this.isdriver, @required this.userdata});
   final bool isdriver;
   final Users userdata;
   @override

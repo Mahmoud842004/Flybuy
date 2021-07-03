@@ -11,10 +11,10 @@ class Orderbox extends StatefulWidget {
   final String orderid;
   final Users userdata;
   final List productsdata;
-  final Orders theorder;
+  final dynamic theorder;
   final bool openmap;
 
-  Orderbox({
+  const Orderbox({
     @required this.size,
     @required this.orderid,
     @required this.userdata,
@@ -30,8 +30,8 @@ class _OrderboxState extends State<Orderbox> {
   StreamSubscription streamSubscription;
   Orders order;
 
-  getday(int weakday) {
-    DateTime now = DateTime.now();
+  String getday(int weakday) {
+    final DateTime now = DateTime.now();
     if (weakday == now.weekday) {
       return 'Today';
     } else if (now.weekday - weakday == 1) {
@@ -61,9 +61,10 @@ class _OrderboxState extends State<Orderbox> {
           break;
       }
     }
+    return '';
   }
 
-  getminutes(int minutes) {
+  String getminutes(int minutes) {
     if (minutes.toString().length > 1) {
       return minutes.toString();
     } else {
@@ -76,18 +77,18 @@ class _OrderboxState extends State<Orderbox> {
     if (widget.theorder == null) {
       streamSubscription =
           Database(uid: widget.orderid).orderstream.listen((event) {
-            if(mounted){
-              setState(() {
-                order = event;
-              });
-            }
+        if (mounted) {
+          setState(() {
+            order = event;
+          });
+        }
       });
     } else {
-     if(mounted){
-       setState(() {
-         order = widget.theorder;
-       });
-     }
+      if (mounted) {
+        setState(() {
+          order = widget.theorder;
+        });
+      }
     }
     super.initState();
   }
@@ -142,7 +143,6 @@ class _OrderboxState extends State<Orderbox> {
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: Colors.grey[350],
-                  width: 1,
                 ),
               ),
               child: Column(
@@ -205,20 +205,20 @@ class _OrderboxState extends State<Orderbox> {
                 ],
               ),
             ),
-          order!=null&&order.isdelivered? Positioned(
-            bottom: widget.size.height*0.03,
-            right: widget.size.width*0.05,
-              child: CircleAvatar(
-                backgroundColor: Theme.of(context).accentColor,
-                radius: 15.0,
-                child: Icon(Icons.done,
-                    color: Theme.of(context).primaryColorLight),
-              ),
-            ):SizedBox.shrink(),
+            if (order != null && order.isdelivered) Positioned(
+                    bottom: widget.size.height * 0.03,
+                    right: widget.size.width * 0.05,
+                    child: CircleAvatar(
+                      backgroundColor: Theme.of(context).accentColor,
+                      radius: 15.0,
+                      child: Icon(Icons.done,
+                          color: Theme.of(context).primaryColorLight),
+                    ),
+                  ) else const SizedBox.shrink(),
           ],
         ),
       );
-    } else{
+    } else {
       return JumpingDotsProgressIndicator(
         color: Theme.of(context).primaryColor,
         fontSize: 50,

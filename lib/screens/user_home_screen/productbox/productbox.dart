@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:fly_buy/models/models.dart';
+import 'package:fly_buy/screens/user_home_screen/productbox/productboxexport.dart';
 import 'package:fly_buy/screens/user_home_screen/productscreen/productscreen.dart';
 import 'package:fly_buy/services/services.dart';
 import 'package:progress_indicators/progress_indicators.dart';
-import 'productboxexport.dart';
 
 class Productbox extends StatefulWidget {
   final Size size;
@@ -12,7 +12,7 @@ class Productbox extends StatefulWidget {
   final List productlist;
   final bool isvertical;
   final bool hasgesture;
-  Productbox(
+  const Productbox(
       {@required this.size,
       this.userdata,
       this.productlist,
@@ -20,7 +20,7 @@ class Productbox extends StatefulWidget {
       this.isvertical = false,
       @required this.hasgesture});
 
-  Productbox.vertical(
+  const Productbox.vertical(
       {@required this.size,
       this.userdata,
       this.productlist,
@@ -35,29 +35,65 @@ class Productbox extends StatefulWidget {
 class _ProductboxState extends State<Productbox> {
   double paddinghorizontal = 0;
   double paddingvertical = 0;
-  dynamic imageurl;
   Size size;
   Products product;
+  String imageurl;
 
   @override
   void initState() {
     super.initState();
-
-    size = widget.size;
     product = widget.product;
+    size = widget.size;
     Storage().getproductimage(product.id).then((value) {
-      if (mounted) {
-        setState(() {
-          imageurl = value;
-        });
-      }
+      setState(() {
+        imageurl = value;
+      });
     });
   }
 
+  List<Widget> returnlist() {
+    return [
+      imageurl == null
+          ? Container(
+              width: widget.isvertical ? size.width * 0.6 : size.width * 0.45,
+              height: widget.size.height * 0.2,
+              child: JumpingDotsProgressIndicator(
+                fontSize: 30,
+                color: Colors.black,
+                numberOfDots: 3,
+                dotSpacing: 3,
+                milliseconds: 300,
+              ),
+            )
+          : Hero(
+              tag: product.id,
+              child: ClipRRect(
+                borderRadius: widget.isvertical
+                    ? BorderRadius.zero
+                    : BorderRadius.only(
+                        bottomLeft: Radius.circular(20),
+                        topLeft: Radius.circular(20),
+                      ),
+                child: Image.network(
+                  imageurl,
+                  filterQuality: FilterQuality.high,
+                  cacheHeight: (widget.size.height * 0.2).toInt(),
+                  height: widget.size.height * 0.2,
+                  width:
+                      widget.isvertical ? size.width * 0.6 : size.width * 0.45,
+                  cacheWidth: widget.isvertical
+                      ? (size.width * 0.6).toInt()
+                      : (size.width * 0.45).toInt(),
+                  fit: BoxFit.fill,
+                ),
+              ),
+            ),
+      Detailsbox(size: size, product: product),
+    ];
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (imageurl.runtimeType == String) {
-      precacheImage(NetworkImage(imageurl), context);
-    }
     return GestureDetector(
       onTap: () {
         if (widget.hasgesture) {
@@ -86,10 +122,16 @@ class _ProductboxState extends State<Productbox> {
             ? widget.size.width * 0.6
             : widget.size.width * 0.9,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: widget.isvertical
+              ? BorderRadius.circular(10)
+              : BorderRadius.only(
+                  bottomLeft: Radius.circular(20),
+                  topLeft: Radius.circular(20),
+                  topRight: Radius.circular(10),
+                  bottomRight: Radius.circular(10),
+                ),
           border: Border.all(
             color: Colors.grey[350],
-            width: 1,
           ),
         ),
         margin: EdgeInsets.only(
@@ -100,76 +142,10 @@ class _ProductboxState extends State<Productbox> {
         ),
         child: widget.isvertical
             ? Column(
-                children: [
-                  Container(
-                    height: widget.size.height * 0.2,
-                    width: size.width * 0.45,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(10),
-                        bottomLeft: Radius.circular(10),
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: imageurl.runtimeType == String
-                        ? Hero(
-                            tag: imageurl,
-                            child: Image.network(
-                              imageurl,
-                              height: widget.size.height * 0.2,
-                              width: size.width * 0.45,
-                              fit: BoxFit.fill,
-                              filterQuality: FilterQuality.low,
-                            ),
-                          )
-                        : imageurl.runtimeType == Errormodel
-                            ? Text(imageurl.message)
-                            : JumpingDotsProgressIndicator(
-                                color: Theme.of(context).primaryColor,
-                                dotSpacing: 4,
-                                fontSize: 40,
-                                numberOfDots: 3,
-                                milliseconds: 400,
-                              ),
-                  ),
-                  Detailsbox(size: size, product: product),
-                ],
+                children: returnlist(),
               )
             : Row(
-                children: [
-                  Container(
-                    height: size.height * 0.2,
-                    width: size.width * 0.45,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(10),
-                        bottomLeft: Radius.circular(10),
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: imageurl.runtimeType == String
-                        ? Hero(
-                            tag: imageurl,
-                            child: Image.network(
-                              imageurl,
-                              height: widget.size.height * 0.2,
-                              width: size.width * 0.45,
-                              fit: BoxFit.fill,
-                              filterQuality: FilterQuality.low,
-                            ),
-                          )
-                        : imageurl.runtimeType == Errormodel
-                            ? Text(imageurl.message)
-                            : JumpingDotsProgressIndicator(
-                                color: Theme.of(context).primaryColor,
-                                dotSpacing: 3,
-                                fontSize: 20,
-                                numberOfDots: 3,
-                                milliseconds: 400,
-                              ),
-                  ),
-                  Detailsbox(size: size, product: product),
-                ],
+                children: returnlist(),
               ),
       ),
     );

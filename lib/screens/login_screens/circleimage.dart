@@ -7,7 +7,7 @@ class Circleimage extends StatefulWidget {
   final Size size;
   final Loginimagestate loginimagestate;
 
-  Circleimage({@required this.size, @required this.loginimagestate});
+ const Circleimage({@required this.size, @required this.loginimagestate});
 
   @override
   _CircleimageState createState() => _CircleimageState();
@@ -19,7 +19,7 @@ class _CircleimageState extends State<Circleimage> {
     return GestureDetector(
       onTap: () async {
         if (widget.loginimagestate.image == null) {
-          var file = await Camera().getimage();
+          final file = await Camera().getimage();
           if (file.runtimeType == String) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: file),
@@ -46,7 +46,7 @@ class _CircleimageState extends State<Circleimage> {
                 actions: [
                   TextButton(
                     onPressed: () async {
-                      var file = await Camera().getimage();
+                      final file = await Camera().getimage();
                       if (file.runtimeType == String) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: file),
@@ -57,7 +57,7 @@ class _CircleimageState extends State<Circleimage> {
                         widget.loginimagestate.setimiage(file);
                       }
                     },
-                    child: Text('Change'),
+                    child:const Text('Change'),
                   ),
                 ],
               );
@@ -67,15 +67,15 @@ class _CircleimageState extends State<Circleimage> {
       },
       child: widget.loginimagestate.image == null
           ? Container(
-              margin: EdgeInsets.only(top: 20),
+              margin:const EdgeInsets.only(top: 20),
               child: CircleAvatar(
                 backgroundColor: Theme.of(context).accentColor,
                 radius: 40.0,
-                child: Icon(Icons.camera_alt),
+                child:const Icon(Icons.camera_alt),
               ),
             )
           : Container(
-              margin: EdgeInsets.only(top: 20),
+              margin:const EdgeInsets.only(top: 20),
               child: CircleAvatar(
                 radius: 50.0,
                 backgroundImage: FileImage(widget.loginimagestate.image),

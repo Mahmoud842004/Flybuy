@@ -3,10 +3,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fly_buy/screens/wholescreen.dart';
 import 'package:fly_buy/state_mangment/loginimagestate.dart';
-import 'services/services.dart';
 import 'package:provider/provider.dart';
 
-main(List<String> args) async {
+import 'services/services.dart';
+
+void main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   runApp(
@@ -14,23 +15,23 @@ main(List<String> args) async {
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
-    var user = Auth().auth.currentUser;
+    final user = Auth().auth.currentUser;
     return MultiProvider(
       providers: [
         Provider.value(value: user),
-        StreamProvider.value(value: Database(uid: user==null?null:user.uid).userstream),
+        StreamProvider.value(value: Database(uid: user?.uid).userstream),
         ChangeNotifierProvider<Loginimagestate>.value(value: Loginimagestate()),
       ],
       child: MaterialApp(
         title: 'Fly buy',
-        home: Wholescreen(),
+        home:const Wholescreen(),
         theme: ThemeData(
-          primaryColor: Color.fromRGBO(10, 9, 8, 1),
-          accentColor: Color.fromRGBO(34, 51, 59, 1),
-          primaryColorLight: Color.fromRGBO(234, 224, 213, 1),
+          primaryColor: const Color.fromRGBO(10, 9, 8, 1),
+          accentColor: const Color.fromRGBO(34, 51, 59, 1),
+          primaryColorLight: const Color.fromRGBO(234, 224, 213, 1),
         ),
       ),
     );

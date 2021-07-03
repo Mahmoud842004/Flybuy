@@ -3,7 +3,7 @@ import 'package:fly_buy/models/models.dart';
 import 'package:fly_buy/screens/user_home_screen/productbox/productbox.dart';
 
 class Cartlistbox extends StatefulWidget {
-  Cartlistbox({
+ const Cartlistbox({
     @required this.size,
     @required this.product,
     @required this.userdata,

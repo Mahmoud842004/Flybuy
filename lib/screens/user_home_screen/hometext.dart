@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 class Hometext extends StatelessWidget {
   final String text;
   final bool islogin;
-  Hometext({@required this.text, @required this.islogin});
+ const Hometext({@required this.text, @required this.islogin});
 
   @override
   Widget build(BuildContext context) {
-    var size  = MediaQuery.of(context).size;
+    final size  = MediaQuery.of(context).size;
     return Container(
       margin: EdgeInsets.only(
         top: islogin ? size.height * 0.06 : size.height * 0.03,

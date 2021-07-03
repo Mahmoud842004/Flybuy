@@ -5,7 +5,7 @@ import 'package:fly_buy/services/database.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 
 class Allorderscreen extends StatefulWidget {
-  Allorderscreen({@required this.size, @required this.driver});
+ const Allorderscreen({@required this.size, @required this.driver});
   final Size size;
   final Users driver;
 
@@ -52,7 +52,7 @@ class _AllorderscreenState extends State<Allorderscreen> {
           : orderslist.runtimeType == String
               ? Center(
                   child: Text(
-                    orderslist,
+                    orderslist.toString(),
                     style: TextStyle(color: Theme.of(context).primaryColor),
                   ),
                 )
@@ -69,11 +69,11 @@ class _AllorderscreenState extends State<Allorderscreen> {
                           vertical: widget.size.height * 0.05),
                       itemBuilder: (context, index) {
                         return Dismissible(
-                          key: ValueKey(''),
+                          key:const ValueKey(''),
                           onDismissed:(dismissdirection) async {
                             await Database().addordertodriver(
                               driver: widget.driver,
-                              orderid: orderslist[index].id,
+                              orderid: orderslist[index].id.toString(),
                             );
                           },
                           background: Container(
@@ -87,7 +87,7 @@ class _AllorderscreenState extends State<Allorderscreen> {
                           child: Orderbox(
                             size: widget.size,
                             theorder: orderslist[index],
-                            orderid: orderslist[index].id,
+                            orderid: orderslist[index].id.toString(),
                             userdata: widget.driver,
                           ),
                         );
@@ -95,7 +95,7 @@ class _AllorderscreenState extends State<Allorderscreen> {
                       separatorBuilder: (context, index) {
                         return SizedBox(height: widget.size.height * 0.05);
                       },
-                      itemCount: orderslist.length,
+                      itemCount: int.parse(orderslist.length.toString()),
                     ),
     );
   }

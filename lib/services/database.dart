@@ -20,15 +20,15 @@ class Database {
   // function to get all prodcuts data from the app server
   Future getproducts() async {
     try {
-      var connection = await Connectivity().checkConnectivity();
+      final connection = await Connectivity().checkConnectivity();
       if (connection == ConnectivityResult.none) {
         return 'There is no Internet connection';
       } else {
-        List<Products> listofproducts = [];
+        final List<Products> listofproducts = [];
         Products product;
-        QuerySnapshot data = await products.get();
+        final QuerySnapshot data = await products.get();
         bool haserror = false;
-        List datalist = [
+        final List datalist = [
           'name',
           'type',
           'ratingnumber',
@@ -36,8 +36,8 @@ class Database {
           'price',
           'discount'
         ];
-        for (var item in data.docs) {
-          for (var dataitem in datalist) {
+        for (final item in data.docs) {
+          for (final dataitem in datalist) {
             if (item.data()[dataitem] == null) {
               haserror = true;
               break;
@@ -86,9 +86,9 @@ class Database {
   // function to get cartlist
 
   List<Products> getspcificproducts(QuerySnapshot querySnapshot) {
-    List<Products> productlist = [];
+    final List<Products> productlist = [];
     Products product;
-    for (var item in querySnapshot.docs) {
+    for (final item in querySnapshot.docs) {
       product = Products(
         id: item.id,
         name: item.data()['name'],
@@ -137,7 +137,7 @@ class Database {
   // function to add product to cartlist
 
   Future addtocartlist(Products product, String userid, int count) async {
-    var conctivityresult = await Connectivity().checkConnectivity();
+    final conctivityresult = await Connectivity().checkConnectivity();
     if (conctivityresult == ConnectivityResult.none) {
       return 'There is no connection';
     } else {
@@ -201,7 +201,7 @@ class Database {
   // funcition to update user name or number
 
   Future updateuserdata({String newupdate, String updatedata}) async {
-    var connection = await Connectivity().checkConnectivity();
+    final connection = await Connectivity().checkConnectivity();
     if (connection == ConnectivityResult.none) {
       return 'There is no internet connection';
     }
@@ -213,11 +213,10 @@ class Database {
   }
 
   List newcartlist(Users userdata, Orders order) {
-    if (userdata.orderlist.length == 0) {
-      print('gkegegkegne');
+    if (userdata.orderlist.isEmpty) {
       return [order.id];
     } else {
-      List newlist = userdata.orderlist;
+      final List newlist = userdata.orderlist;
       newlist.add(order.id);
       return newlist;
     }
@@ -231,20 +230,20 @@ class Database {
     @required Users userdata,
   }) async {
     try {
-      var connection = await Connectivity().checkConnectivity();
+      final connection = await Connectivity().checkConnectivity();
       if (connection == ConnectivityResult.none) {
         return 'There is no internet connection';
       } else {
-        if (cartlist.length == 0 || cartlist == null) {
+        if (cartlist.isEmpty || cartlist == null) {
           return 'There is no items to make an order';
         } else {
-          var location = Location();
-          var permision = await location.hasPermission();
-          var serviceenable = await location.serviceEnabled();
+          final location = Location();
+          final permision = await location.hasPermission();
+          final serviceenable = await location.serviceEnabled();
           if (serviceenable) {
             switch (permision) {
               case PermissionStatus.denied:
-                var newpermision = await location.requestPermission();
+                final newpermision = await location.requestPermission();
                 if (newpermision == PermissionStatus.denied ||
                     newpermision == PermissionStatus.deniedForever) {
                   return 'You cannot make an order with out the locaiton';
@@ -263,11 +262,11 @@ class Database {
               default:
             }
           } else {
-            var newserviceenable = await location.requestService();
+            final newserviceenable = await location.requestService();
             if (newserviceenable) {
               switch (permision) {
                 case PermissionStatus.denied:
-                  var newpermision = await location.requestPermission();
+                  final newpermision = await location.requestPermission();
                   if (newpermision == PermissionStatus.denied ||
                       newpermision == PermissionStatus.deniedForever) {
                     return 'You cannot make an order with out the locaiton';
@@ -302,8 +301,8 @@ class Database {
     @required Orders order,
     @required List cartlist,
   }) async {
-    var userlocation = await location.getLocation();
-    GeoPoint geoPoint = GeoPoint(userlocation.latitude, userlocation.longitude);
+    final userlocation = await location.getLocation();
+    final GeoPoint geoPoint = GeoPoint(userlocation.latitude, userlocation.longitude);
     await orders.doc(order.id).set({
       'driverid': order.driverid,
       'username': order.username,
@@ -314,7 +313,7 @@ class Database {
       'items': order.items,
       'isdelivered': order.isdelivered,
     });
-    for (var item in cartlist) {
+    for (final item in cartlist) {
       await orders.doc(order.id).collection('products').doc(item.id).set({
         'name': item.name,
         'type': item.type,
@@ -333,10 +332,10 @@ class Database {
       @required Orders order,
       @required List cartlist}) async {
     try {
-      var newlist = newcartlist(userdata, order);
+      final newlist = newcartlist(userdata, order);
       await users.doc(userdata.id).update({'orderlist': newlist});
 
-      for (var item in cartlist) {
+      for (final item in cartlist) {
         await users
             .doc(userdata.id)
             .collection('cartlist')
@@ -369,11 +368,11 @@ class Database {
 
   Future getproductsoforder(String orderid) async {
     try {
-      var connection = await Connectivity().checkConnectivity();
+      final connection = await Connectivity().checkConnectivity();
       if (connection == ConnectivityResult.none) {
         return 'There is no internet connection';
       } else {
-        var products = await orders.doc(orderid).collection('products').get();
+        final products = await orders.doc(orderid).collection('products').get();
         return getspcificproducts(products);
       }
     } catch (e) {
@@ -383,13 +382,13 @@ class Database {
 
   Future getdriverorders({@required List ordersids}) async {
     try {
-      if (ordersids.length == 0) {
+      if (ordersids.isEmpty) {
         return [];
       } else {
-        List<Orders> orderlist = [];
+        final List<Orders> orderlist = [];
         Orders order;
-        for (var orderid in ordersids) {
-          var orderdocument = await orders.doc(orderid).get();
+        for (final orderid in ordersids) {
+          final orderdocument = await orders.doc(orderid).get();
           order = Orders(
             id: orderdocument.id,
             driverid: orderdocument.data()['driverid'],
@@ -426,9 +425,9 @@ class Database {
 
   Future getavalabledrivers() async {
     try {
-      List driverslist = [];
-      var usercolleciton = await users.get();
-      for (var user in usercolleciton.docs) {
+      final List driverslist = [];
+      final usercolleciton = await users.get();
+      for (final user in usercolleciton.docs) {
         if (user.data()['is avalable']) {
           Users driver;
           driver = Users(
@@ -455,9 +454,9 @@ class Database {
 
   Future getorderstodeliver() async {
     try {
-      List orderslist = [];
-      var ordercollection = await orders.get();
-      for (var orderdocument in ordercollection.docs) {
+      final List orderslist = [];
+      final ordercollection = await orders.get();
+      for (final orderdocument in ordercollection.docs) {
         if (orderdocument.data()['driverid'] == null) {
           Orders order;
           order = Orders(
@@ -484,10 +483,10 @@ class Database {
   }
 
   List newdriverorderlist(List orderlist, String neworderid) {
-    if (orderlist.length == 0) {
+    if (orderlist.isEmpty) {
       return [neworderid];
     } else {
-      var newlist = orderlist;
+      final newlist = orderlist;
       newlist.add(neworderid);
       return newlist;
     }
@@ -521,14 +520,13 @@ class Database {
       await orders.doc(orderid).set({
         'isdelivering': true,
       }, SetOptions(merge: true));
-      print('done');
     } catch (e) {
       return e.toString();
     }
   }
 
   List newafterdeleteorderlist(Users driver, String orderid) {
-    List newlist = driver.orderlist;
+    final List newlist = driver.orderlist;
     newlist.remove(orderid);
     return newlist;
   }

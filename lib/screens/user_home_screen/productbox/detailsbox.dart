@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'productboxexport.dart';
 import 'package:fly_buy/models/products.dart';
 
+import 'productboxexport.dart';
+
 class Detailsbox extends StatelessWidget {
-  Detailsbox({
+  const Detailsbox({
     @required this.product,
     @required this.size,
   });

@@ -6,7 +6,7 @@ class Products {
   final int rating;
   final int price;
   final int discount;
- final int count;
+  final int count;
 
   Products({
     this.id,
@@ -23,16 +23,16 @@ class Products {
     if (rating == 0) {
       return 0;
     } else {
-      var finalrating = rating / ratingnumber;
+      final finalrating = rating / ratingnumber;
       return finalrating;
     }
   }
 
-   getprice() {
-    if (discount==0) {
+  num getprice() {
+    if (discount == 0) {
       return price;
     } else {
-      return (price * (discount / price));
+      return price * (discount / price);
     }
   }
 }

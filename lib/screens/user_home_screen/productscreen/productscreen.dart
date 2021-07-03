@@ -10,13 +10,13 @@ class Productscreen extends StatefulWidget {
   final Products product;
   final Users userdata;
   final List productslist;
-  final dynamic imageurl;
-  Productscreen({
+  final String imageurl;
+ const Productscreen({
     @required this.size,
     @required this.product,
     @required this.userdata,
     @required this.productslist,
-    this.imageurl,
+    @required this.imageurl,
   });
 
   @override
@@ -29,7 +29,6 @@ class _ProductscreenState extends State<Productscreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawerEnableOpenDragGesture: true,
       floatingActionButton: Productactionbutton(
         product: widget.product,
         count: count,
@@ -42,7 +41,7 @@ class _ProductscreenState extends State<Productscreen> {
         userdata: widget.userdata,
         productsdata: widget.productslist,
       ),
-      body: Container(
+      body: SizedBox(
         width: widget.size.width,
         height: widget.size.height,
         child: ListView(
@@ -52,17 +51,18 @@ class _ProductscreenState extends State<Productscreen> {
               children: [
                 Productimagecontanier(
                   size: widget.size,
+                  product: widget.product,
                   imageurl: widget.imageurl,
                 ),
-                Hometext(text: 'Price', islogin: false),
+                const Hometext(text: 'Price', islogin: false),
                 SizedBox(height: widget.size.height * 0.01),
                 Pricewidget.productscreen(
                     size: widget.size, product: widget.product),
-                Hometext(text: 'Rating', islogin: false),
+                const Hometext(text: 'Rating', islogin: false),
                 Ratingwidget.productscreen(
                     size: widget.size, product: widget.product),
                 SizedBox(height: widget.size.height * 0.01),
-                Hometext(text: 'Quantity', islogin: false),
+                const Hometext(text: 'Quantity', islogin: false),
                 SizedBox(height: widget.size.height * 0.01),
                 Container(
                   margin: EdgeInsets.symmetric(
@@ -90,7 +90,7 @@ class _ProductscreenState extends State<Productscreen> {
                     },
                   ),
                 ),
-                Hometext(
+                const Hometext(
                   text: 'Related Products',
                   islogin: false,
                 ),

@@ -5,7 +5,7 @@ import 'package:fly_buy/services/database.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 
 class Orderproducts extends StatelessWidget {
-  Orderproducts(
+ const Orderproducts(
       {@required this.order,
       @required this.userdata,
       @required this.size});
@@ -44,7 +44,7 @@ class Orderproducts extends StatelessWidget {
               itemCount: snapshot.data.length,
             );
           } else {
-            return Container(
+            return SizedBox(
               width: size.width,
               height: size.height,
               child: Center(

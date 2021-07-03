@@ -8,7 +8,7 @@ class Relatedproducts extends StatelessWidget {
   final List productlist;
   final Users userdata;
 
-  Relatedproducts({
+ const Relatedproducts({
     @required this.size,
     @required this.product,
     @required this.productlist,
@@ -16,7 +16,7 @@ class Relatedproducts extends StatelessWidget {
   });
 
   List getrelatedlist(List productlist) {
-    List ourlist = [];
+   final List ourlist = [];
     int number = 0;
     for (var i = 0; i < productlist.length; i++) {
       if (number <= 10) {
@@ -33,8 +33,8 @@ class Relatedproducts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List relatedlist = getrelatedlist(productlist);
-    return Container(
+   final List relatedlist = getrelatedlist(productlist);
+    return SizedBox(
       width: size.width,
       height: size.height * 0.5,
       child: ListView(

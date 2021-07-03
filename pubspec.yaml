@@ -37,7 +37,6 @@ dependencies:
   google_maps_flutter: ^1.2.0
   random_string: ^2.1.0
   progress_indicators: ^1.0.0
-  cached_network_image: ^2.5.0
 
 
 dev_dependencies:

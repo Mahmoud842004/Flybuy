@@ -3,7 +3,7 @@ import 'package:fly_buy/models/hint.dart';
 import 'package:fly_buy/screens/login_screens/loginscreen.dart';
 
 class Hintscreen extends StatefulWidget {
-  Hintscreen({@required this.size});
+ const Hintscreen({@required this.size});
   final Size size;
 
   @override
@@ -62,17 +62,16 @@ class _HintscreenState extends State<Hintscreen> {
       ),
       backgroundColor: Colors.white,
       body: Center(
-        child: Container(
+        child: SizedBox(
           width: widget.size.width,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
                 'Hint ${selectedhint.hintorder.toString()}',
                 style: TextStyle(color: Theme.of(context).primaryColor),
               ),
-              Container(
+              SizedBox(
                 width: widget.size.width * 0.7,
                 child: Text(
                   selectedhint.hint,

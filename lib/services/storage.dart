@@ -10,7 +10,7 @@ class Storage {
   // function to get product image url
   Future getproductimage(String id) async {
     try {
-      String imageurl = await storage.ref().child(id).getDownloadURL();
+     final String imageurl = await storage.ref().child(id).getDownloadURL();
       return imageurl;
     } catch (e) {
       return Errormodel(message: e.message);
@@ -28,7 +28,7 @@ class Storage {
 
   Future getdriverimage(String id) async {
     try {
-      String imageurl =
+     final String imageurl =
           await storage.ref().child('drivers').child(id).getDownloadURL();
       return imageurl;
     } catch (e) {

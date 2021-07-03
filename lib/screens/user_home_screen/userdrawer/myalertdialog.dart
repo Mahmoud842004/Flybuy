@@ -21,7 +21,7 @@ class Myalertdialog extends StatelessWidget {
           fontWeight: FontWeight.bold,
         ),
       ),
-      content: Container(
+      content: SizedBox(
         height: size.height * 0.15,
         width: size.width * 0.5,
         child: Center(
@@ -36,7 +36,7 @@ class Myalertdialog extends StatelessWidget {
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(
-                    color: Theme.of(context).primaryColor, width: 1.0),
+                    color: Theme.of(context).primaryColor),
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -65,16 +65,16 @@ class Myalertdialog extends StatelessWidget {
           onPressed: () async {
             Navigator.pop(context);
             dynamic result;
-            if (controller.text.length < 1 && title == 'Change name') {
+            if (controller.text.isEmpty && title == 'Change name') {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
+                const SnackBar(
                   content: Text('You must put a Name'),
                 ),
               );
             } else {
               if (controller.text.length < 11 && title == 'Chagne number') {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
+                  const SnackBar(
                     content:
                         Text('The phone number mustnot less than 11 number'),
                   ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fly_buy/screens/user_home_screen/seeallscreen.dart';
 
 class Seeall extends StatelessWidget {
-  Seeall({
+ const Seeall({
     @required this.size,
     @required this.productlist
   });

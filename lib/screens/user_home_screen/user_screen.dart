@@ -11,7 +11,7 @@ class Userhomescreen extends StatefulWidget {
   final Size size;
   final Users userdata;
   final List productlist;
-  Userhomescreen({
+  const Userhomescreen({
     @required this.size,
     @required this.userdata,
     this.productlist,
@@ -40,7 +40,6 @@ class _UserhomescreenState extends State<Userhomescreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawerEnableOpenDragGesture: true,
       drawer: Appdrawer(
         size: widget.size,
         userdata: widget.userdata,
@@ -53,7 +52,7 @@ class _UserhomescreenState extends State<Userhomescreen> {
         productsdata: productsdata,
         ishome: true,
       ),
-      body: Container(
+      body: SizedBox(
         width: widget.size.width,
         height: widget.size.height,
         child: ListView(
@@ -62,7 +61,7 @@ class _UserhomescreenState extends State<Userhomescreen> {
               children: [
                 Showbanner(size: widget.size),
                 productsdata == null
-                    ? Container(
+                    ? SizedBox(
                         width: widget.size.width,
                         height: widget.size.height * 0.5,
                         child: Center(
@@ -75,17 +74,17 @@ class _UserhomescreenState extends State<Userhomescreen> {
                           ),
                         ),
                       )
-                    : productsdata.runtimeType == String
+                    : productsdata is String
                         ? Container(
                             width: widget.size.width,
                             height: widget.size.height * 0.6,
+                            alignment: Alignment.center,
                             child: Text(
                               productsdata.toString(),
                               style: TextStyle(
                                 color: Theme.of(context).primaryColor,
                               ),
                             ),
-                            alignment: Alignment.center,
                           )
                         : Column(
                             children: [

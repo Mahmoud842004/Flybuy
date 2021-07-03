@@ -23,7 +23,7 @@ class Categoryrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: size.height * 0.28,
       width: size.width,
       child: Column(
@@ -32,7 +32,7 @@ class Categoryrow extends StatelessWidget {
           Container(
             width: size.width,
             height: size.height * 0.17,
-            padding: EdgeInsets.only(
+            padding: const EdgeInsets.only(
               top: 40,
               right: 5,
               left: 5,

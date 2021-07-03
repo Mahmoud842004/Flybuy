@@ -1,25 +1,27 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:fly_buy/main.dart';
-import 'package:fly_buy/screens/user_home_screen/userdrawer/userdatatile.dart';
-import 'package:fly_buy/screens/wholescreen.dart';
-import 'package:fly_buy/services/services.dart';
-import 'package:image_picker/image_picker.dart';
-import 'drawerlisttile.dart';
 import 'package:fly_buy/models/users.dart';
 import 'package:fly_buy/screens/user_home_screen/cartlistscreen/cartlistexport.dart';
 import 'package:fly_buy/screens/user_home_screen/orderscreen/ordersscreen.dart';
 import 'package:fly_buy/screens/user_home_screen/userdrawer/myalertdialog.dart';
+import 'package:fly_buy/screens/user_home_screen/userdrawer/userdatatile.dart';
+import 'package:fly_buy/screens/wholescreen.dart';
 import 'package:fly_buy/services/auth.dart';
+import 'package:fly_buy/services/services.dart';
+import 'package:image_picker/image_picker.dart';
+
+import 'drawerlisttile.dart';
 
 class Appdrawer extends StatefulWidget {
-  Appdrawer({
+  const Appdrawer({
     @required this.size,
     @required this.userdata,
     @required this.productdata,
     this.isdriver = false,
   });
-  Appdrawer.driver(
+  const Appdrawer.driver(
       {@required this.size,
       @required this.userdata,
       this.isdriver = true,
@@ -27,7 +29,7 @@ class Appdrawer extends StatefulWidget {
   final Size size;
   final Users userdata;
   final bool isdriver;
-  final List productdata;
+  final dynamic productdata;
 
   @override
   _AppdrawerState createState() => _AppdrawerState();
@@ -79,7 +81,7 @@ class _AppdrawerState extends State<Appdrawer> {
 
   @override
   Widget build(BuildContext context) {
-    var drawerlisttile = widget.isdriver
+    final drawerlisttile = widget.isdriver
         ? Drawerlisttileclass().driverlisttile(context)
         : Drawerlisttileclass().userdrawerlistile(context);
 
@@ -122,23 +124,22 @@ class _AppdrawerState extends State<Appdrawer> {
                     .toList(),
               ),
             ),
-            widget.isdriver
-                ? Container(
+            if (widget.isdriver) Container(
                     margin: EdgeInsets.only(bottom: widget.size.height * 0.009),
                     child: ListTile(
                       minLeadingWidth: widget.size.width * 0.1,
                       onTap: () async {
-                        var newimage = await ImagePicker()
+                        final newimage = await ImagePicker()
                             .getImage(source: ImageSource.gallery);
                         if (newimage.runtimeType != null) {
-                          var image = File(newimage.path);
-                          var result = await Storage()
+                          final image = File(newimage.path);
+                          final result = await Storage()
                               .putdriverimage(widget.userdata.id, image);
                           if (result == null) {
                             Navigator.pushAndRemoveUntil(context,
                                 MaterialPageRoute(
                               builder: (context) {
-                                return Wholescreen();
+                                return const Wholescreen();
                               },
                             ), (route) => false);
                           } else {
@@ -161,14 +162,12 @@ class _AppdrawerState extends State<Appdrawer> {
                         ),
                       ),
                     ),
-                  )
-                : SizedBox.shrink(),
-            widget.isdriver
-                ? SwitchListTile(
+                  ) else const SizedBox.shrink(),
+            if (widget.isdriver) SwitchListTile(
                     activeTrackColor: Theme.of(context).accentColor,
                     value: widget.userdata.isavalable,
                     onChanged: (newvalue) async {
-                      var result = await Database().updateavalabilty(
+                      final result = await Database().updateavalabilty(
                           newvalue: newvalue, userid: widget.userdata.id);
                       if (result.runtimeType == String) {
                         ScaffoldMessenger.of(context).showSnackBar(
@@ -185,17 +184,14 @@ class _AppdrawerState extends State<Appdrawer> {
                         color: Theme.of(context).primaryColor,
                       ),
                     ),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 20.0),
-                  )
-                : SizedBox.shrink(),
-            widget.isdriver
-                ? SizedBox(height: widget.size.height * 0.36)
-                : SizedBox(height: widget.size.height * 0.3),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  ) else const SizedBox.shrink(),
+            if (widget.isdriver) SizedBox(height: widget.size.height * 0.36) else SizedBox(height: widget.size.height * 0.3),
             ListTile(
               leading: Icon(Icons.input_outlined,
                   color: Theme.of(context).primaryColor),
               onTap: () async {
-                var result = await Auth().signout();
+                final result = await Auth().signout();
                 if (result.runtimeType == String) {
                   ScaffoldMessenger.of(context)
                       .showSnackBar(SnackBar(content: Text(result)));

@@ -9,9 +9,9 @@ import 'package:fly_buy/services/database.dart';
 class Cartlistscreen extends StatefulWidget {
   final Size size;
   final Users userdata;
-  final List productdata;
+  final dynamic productdata;
 
-  Cartlistscreen({
+  const Cartlistscreen({
     @required this.size,
     @required this.userdata,
     @required this.productdata,
@@ -33,7 +33,7 @@ class _CartlistscreenState extends State<Cartlistscreen> {
   void initState() {
     size = widget.size;
     userdata = widget.userdata;
-    productdata = widget.productdata;
+    productdata = widget.productdata is String ? [] : widget.productdata;
     streamSubscription =
         Database(uid: userdata.id).cartliststream.listen((event) {
       setState(() {
@@ -56,102 +56,88 @@ class _CartlistscreenState extends State<Cartlistscreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: cartlist == null || cartlist.length == 0
-          ? SizedBox.shrink()
+      bottomNavigationBar: cartlist == null || cartlist.isEmpty
+          ? const SizedBox.shrink()
           : Cartlistnavigationbar(
               cartlist: cartlist,
               size: size,
             ),
       appBar:
           Cartlistappbar(size: size, cartlist: cartlist, userdata: userdata),
-      body: error == null
-          ? cartlist == null
-              ? Center(
+      body: cartlist == null
+          ?Center(
                   child: CircularProgressIndicator(
                     valueColor:
                         AlwaysStoppedAnimation(Theme.of(context).primaryColor),
                   ),
-                )
-              : cartlist.length == 0
-                  ? Center(
-                      child: Text(
-                        'There is no Products',
-                        style: TextStyle(
-                          color: Theme.of(context).primaryColor,
-                        ),
-                      ),
-                    )
-                  : Container(
-                      width: widget.size.width,
-                      height: widget.size.height,
-                      child: TweenAnimationBuilder(
-                        duration: Duration(milliseconds: 300),
-                        tween: Tween(begin: widget.size.height, end: 0.0),
-                        builder: (context, tween, widget) {
-                          return ListView.builder(
-                            padding: EdgeInsets.only(top: tween),
-                            itemCount: cartlist.length,
-                            itemBuilder: (context, index) {
-                              return Slidable(
-                                child: Cartlistbox(
-                                  hasgesture: true,
-                                  size: size,
-                                  product: cartlist[index],
-                                  userdata: userdata,
-                                  productsdata: productdata,
-                                ),
-                                actionPane: SlidableDrawerActionPane(),
-                                direction: Axis.horizontal,
-                                actions: [
-                                  IconSlideAction(
-                                    icon: Icons.delete,
-                                    caption: 'Delete',
-                                    color: Theme.of(context).primaryColor,
-                                    onTap: () async {
-                                      await Database().deleteproductincartlist(
-                                          productid: cartlist[index].id,
-                                          userid: userdata.id);
-                                    },
-                                  ),
-                                  IconSlideAction(
-                                    icon: Icons.add,
-                                    caption: 'Add',
-                                    color: Theme.of(context).accentColor,
-                                    onTap: () async {
-                                      await Database()
-                                          .increaseproductincartlist(
-                                        userid: userdata.id,
-                                        productid: cartlist[index].id,
-                                        count: cartlist[index].count,
-                                      );
-                                    },
-                                  ),
-                                  IconSlideAction(
-                                    icon: Icons.minimize_outlined,
-                                    caption: 'minuse',
-                                    color: Theme.of(context).primaryColorLight,
-                                    onTap: () async {
-                                      await Database()
-                                          .decreaseproductincartlist(
-                                        userid: userdata.id,
-                                        productid: cartlist[index].id,
-                                        count: cartlist[index].count,
-                                      );
-                                    },
-                                  ),
-                                ],
-                              );
-                            },
-                          );
-                        },
-                      ),
-                    )
-          : Center(
+                ):
+           cartlist.length == 0
+              ?Center(
               child: Text(
-                error,
-                style: TextStyle(color: Theme.of(context).primaryColor),
+                'There is no Products',
+                style: TextStyle(
+                  color: Theme.of(context).primaryColor,
+                ),
               ),
-            ),
+            ) 
+              : TweenAnimationBuilder(
+                  duration: Duration(milliseconds: 300),
+                  tween: Tween(begin: size.height, end: size.height * 0.01),
+                  builder: (context, tween, widget) {
+                    return ListView.builder(
+                      padding: EdgeInsets.only(top: tween),
+                      itemCount: cartlist.length,
+                      itemBuilder: (context, index) {
+                        return Slidable(
+                          actionPane: const SlidableDrawerActionPane(),
+                          actions: [
+                            IconSlideAction(
+                              icon: Icons.delete,
+                              caption: 'Delete',
+                              color: Theme.of(context).primaryColor,
+                              onTap: () async {
+                                await Database().deleteproductincartlist(
+                                    productid: cartlist[index].id,
+                                    userid: userdata.id);
+                              },
+                            ),
+                            IconSlideAction(
+                              icon: Icons.add,
+                              caption: 'Add',
+                              color: Theme.of(context).accentColor,
+                              onTap: () async {
+                                await Database().increaseproductincartlist(
+                                  userid: userdata.id,
+                                  productid: cartlist[index].id,
+                                  count: cartlist[index].count,
+                                );
+                              },
+                            ),
+                            IconSlideAction(
+                              icon: Icons.minimize_outlined,
+                              caption: 'minuse',
+                              color: Theme.of(context).primaryColorLight,
+                              onTap: () async {
+                                await Database().decreaseproductincartlist(
+                                  userid: userdata.id,
+                                  productid: cartlist[index].id,
+                                  count: cartlist[index].count,
+                                );
+                              },
+                            ),
+                          ],
+                          child: Cartlistbox(
+                            hasgesture: true,
+                            size: size,
+                            product: cartlist[index],
+                            userdata: userdata,
+                            productsdata: productdata,
+                          ),
+                        );
+                      },
+                    );
+                  },
+                )
     );
   }
 }

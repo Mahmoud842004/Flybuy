@@ -7,7 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
 
 class Drivergooglemap extends StatefulWidget {
-  Drivergooglemap(
+ const Drivergooglemap(
       {@required this.size, @required this.orderslist, @required this.driver});
 
   final Size size;
@@ -28,17 +28,17 @@ class _DrivergooglemapState extends State<Drivergooglemap> {
   BitmapDescriptor drivericon;
 
   List getmarkerslist() {
-    List<dynamic> markerslist = [widget.driver.location];
-    for (Orders order in orderslist) {
+   final List<dynamic> markerslist = [widget.driver.location];
+    for (final Orders order in orderslist) {
       markerslist.add(order.location);
     }
 
     return markerslist;
   }
 
-  void setdrivericon() async {
-    var icon = await BitmapDescriptor.fromAssetImage(
-        ImageConfiguration(), 'lib/assets/drivericon.jpg');
+  Future<void> setdrivericon() async {
+    final icon = await BitmapDescriptor.fromAssetImage(
+       const ImageConfiguration(), 'lib/assets/drivericon.jpg');
     if (mounted) {
       setState(() {
         drivericon = icon;
@@ -48,7 +48,7 @@ class _DrivergooglemapState extends State<Drivergooglemap> {
 
   Orders getorder(LatLng location) {
     Orders order;
-    for (Orders item in widget.orderslist) {
+    for (final Orders item in widget.orderslist) {
       if (item.location == location) {
         order = item;
         break;
@@ -111,22 +111,18 @@ class _DrivergooglemapState extends State<Drivergooglemap> {
           ),
         ),
         actions: [
-          selectedorder == null
-              ? SizedBox.shrink()
-              : IconButton(
-                  icon: Icon(Icons.done),
+          if (selectedorder == null)const SizedBox.shrink() else IconButton(
+                  icon:const Icon(Icons.done),
                   onPressed: () async {
-                    var result = await Database()
+                    final result = await Database()
                         .makeorderdelevered(selectedorder.id, widget.driver);
-                    print(selectedorder.id);
                     if (result != null) {
                       setState(() {
                         error = result;
                       });
-                      print(result);
                     } else {
-                      List newlist = widget.orderslist;
-                      newlist..remove(selectedorder);
+                     final List newlist = widget.orderslist;
+                      newlist.remove(selectedorder);
                       setState(() {
                         orderslist = newlist;
                         ordermarkerslist = getmarkerslist();
@@ -158,8 +154,8 @@ class _DrivergooglemapState extends State<Drivergooglemap> {
                   } else {
                     return Marker(
                       onTap: () async {
-                        Orders order = getorder(e);
-                        var result =
+                       final Orders order = getorder(e);
+                        final result =
                             await Database().maketheorderdelevring(order.id);
                         if (result != null) {
                           ScaffoldMessenger.of(context)
@@ -176,7 +172,6 @@ class _DrivergooglemapState extends State<Drivergooglemap> {
                       },
                       markerId: MarkerId(e.latitude.toString()),
                       position: e,
-                      icon: BitmapDescriptor.defaultMarker,
                     );
                   }
                 }).toSet(),
@@ -190,9 +185,7 @@ class _DrivergooglemapState extends State<Drivergooglemap> {
                   });
                 },
               ),
-              selectedorder == null
-                  ? SizedBox.shrink()
-                  : Positioned(
+              if (selectedorder == null)const SizedBox.shrink() else Positioned(
                       bottom: widget.size.height * 0.03,
                       height: widget.size.height * 0.25,
                       left: widget.size.width * 0.1,
@@ -207,10 +200,10 @@ class _DrivergooglemapState extends State<Drivergooglemap> {
               Positioned(
                 top: widget.size.height * 0.03,
                 child: error == null
-                    ? SizedBox.shrink()
+                    ?const SizedBox.shrink()
                     : Text(
                         error,
-                        style: TextStyle(
+                        style:const TextStyle(
                           color: Colors.red,
                         ),
                       ),

@@ -1,4 +1,4 @@
+export 'detailsbox.dart';
+export 'pricewidget.dart';
 export 'productname.dart';
 export 'ratingwidget.dart';
-export 'pricewidget.dart';
-export 'detailsbox.dart';

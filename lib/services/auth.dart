@@ -1,11 +1,12 @@
 import 'dart:async';
+import 'dart:io';
+
 import 'package:connectivity/connectivity.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:fly_buy/models/models.dart';
 import 'package:fly_buy/services/database.dart';
 import 'package:fly_buy/services/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:fly_buy/models/models.dart';
-import 'dart:io';
 
 class Auth {
   FirebaseAuth auth = FirebaseAuth.instance;
@@ -14,18 +15,17 @@ class Auth {
   // function to sign in
   Future signin({String email, String password}) async {
     try {
-      var connection = await Connectivity().checkConnectivity();
+      final connection = await Connectivity().checkConnectivity();
       if (connection == ConnectivityResult.none) {
         return 'no internet connection';
       }
-      var result = await auth.signInWithEmailAndPassword(
+      final result = await auth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
-      User user = result.user;
+      final User user = result.user;
       return user;
     } catch (e) {
-      print(e.message);
       return e.message;
     }
   }
@@ -33,19 +33,19 @@ class Auth {
   // function to sign in with google
   Future signinwithgoogle() async {
     try {
-      var connection = await Connectivity().checkConnectivity();
+      final connection = await Connectivity().checkConnectivity();
       if (connection == ConnectivityResult.none) {
         return 'no internet connection';
       }
-      GoogleSignInAccount googleSignInAccount = await googleSignIn.signIn();
-      GoogleSignInAuthentication googleSignInAuthentication =
+      final GoogleSignInAccount googleSignInAccount = await googleSignIn.signIn();
+      final GoogleSignInAuthentication googleSignInAuthentication =
           await googleSignInAccount.authentication;
-      AuthCredential credential = GoogleAuthProvider.credential(
+      final AuthCredential credential = GoogleAuthProvider.credential(
         accessToken: googleSignInAuthentication.accessToken,
         idToken: googleSignInAuthentication.idToken,
       );
-      var result = await auth.signInWithCredential(credential);
-      User user = result.user;
+      final result = await auth.signInWithCredential(credential);
+      final User user = result.user;
       await Database().adduser(
         user: Users(
           name: user.displayName,
@@ -67,13 +67,13 @@ class Auth {
 
   Future newuser(String email, String password, Users users, File file) async {
     try {
-      var connection = await Connectivity().checkConnectivity();
+      final connection = await Connectivity().checkConnectivity();
       if (connection == ConnectivityResult.none) {
         return 'no internet connection';
       }
-      var result = await auth.createUserWithEmailAndPassword(
+      final result = await auth.createUserWithEmailAndPassword(
           email: email, password: password);
-      User user = result.user;
+      final User user = result.user;
       await Database().adduser(user: users, uid: user.uid);
       if (users.isdriver) {
         await Storage().putdriverimage(user.uid, file);
@@ -87,7 +87,7 @@ class Auth {
 
   Future signout() async {
     try {
-      var connection = await Connectivity().checkConnectivity();
+      final connection = await Connectivity().checkConnectivity();
       if (connection == ConnectivityResult.none) {
         return 'no internet connection';
       }

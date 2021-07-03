@@ -9,7 +9,7 @@ class Categoryscreen extends StatelessWidget {
   final List productdata;
   final Categories category;
   final Users userdata;
-  Categoryscreen({
+ const Categoryscreen({
     @required this.size,
     @required this.productdata,
     @required this.category,
@@ -17,7 +17,7 @@ class Categoryscreen extends StatelessWidget {
   });
 
   List getcategorylist(Categories category, List productdata) {
-    List categorylist = [];
+   final List categorylist = [];
     for (var i = 0; i < productdata.length; i++) {
       if (productdata[i].type == category.name) {
         categorylist.add(productdata[i]);

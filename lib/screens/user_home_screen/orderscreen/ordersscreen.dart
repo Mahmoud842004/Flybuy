@@ -3,7 +3,7 @@ import 'package:fly_buy/models/models.dart';
 import 'package:fly_buy/screens/user_home_screen/orderscreen/orderbox.dart';
 
 class Ordersscreen extends StatelessWidget {
-  Ordersscreen(
+  const Ordersscreen(
       {@required this.size,
       @required this.userdata,
       @required this.productsdata});
@@ -24,22 +24,31 @@ class Ordersscreen extends StatelessWidget {
           ),
         ),
       ),
-      body: ListView.separated(
-        padding: EdgeInsets.symmetric(
-            horizontal: size.width * 0.08, vertical: size.height * 0.05),
-        itemCount: userdata.orderlist.length,
-        itemBuilder: (context, index) {
-          return Orderbox(
-            size: size,
-            orderid: userdata.orderlist[index],
-            userdata: userdata,
-            productsdata: productsdata,
-          );
-        },
-        separatorBuilder: (context, index) {
-          return SizedBox(height: size.height * 0.05);
-        },
-      ),
+      body: userdata.orderlist == null || userdata.orderlist.length == 0
+          ? Center(
+              child: Text(
+                'There is no Orders',
+                style: TextStyle(
+                  color: Colors.black,
+                ),
+              ),
+            )
+          : ListView.separated(
+              padding: EdgeInsets.symmetric(
+                  horizontal: size.width * 0.08, vertical: size.height * 0.05),
+              itemCount: userdata.orderlist.length,
+              itemBuilder: (context, index) {
+                return Orderbox(
+                  size: size,
+                  orderid: userdata.orderlist[index],
+                  userdata: userdata,
+                  productsdata: productsdata,
+                );
+              },
+              separatorBuilder: (context, index) {
+                return SizedBox(height: size.height * 0.05);
+              },
+            ),
     );
   }
 }

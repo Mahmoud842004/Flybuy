@@ -13,7 +13,7 @@ class Productname extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: size.width * 0.32,
       child: Text(
         product.name.toString(),

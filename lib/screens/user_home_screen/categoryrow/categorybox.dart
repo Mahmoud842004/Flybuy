@@ -54,7 +54,7 @@ class _CategoryboxState extends State<Categorybox> {
         ),
         child: Text(
           widget.category.name,
-          style: TextStyle(
+          style: const TextStyle(
             color: Colors.black,
             fontSize: 15,
           ),

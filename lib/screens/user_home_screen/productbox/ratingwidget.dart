@@ -26,7 +26,7 @@ class Ratingwidget extends StatelessWidget {
           : EdgeInsets.zero,
       child: Builder(builder: (context) {
         if (product.getrating() == 0) {
-          precacheImage(AssetImage('lib/assets/zerostar.jpeg'), context);
+          precacheImage(const AssetImage('lib/assets/zerostar.jpeg'), context);
           return Image.asset(
             'lib/assets/zerostar.jpeg',
             fit: BoxFit.fill,
@@ -34,7 +34,7 @@ class Ratingwidget extends StatelessWidget {
             width: inproductscreen ? size.width * 0.5 : size.width * 0.32,
           );
         } else if (product.getrating() == 1) {
-          precacheImage(AssetImage('lib/assets/onestar.jpeg'), context);
+          precacheImage(const AssetImage('lib/assets/onestar.jpeg'), context);
           return Image.asset(
             'lib/assets/onestar.jpeg',
             fit: BoxFit.fill,
@@ -42,7 +42,7 @@ class Ratingwidget extends StatelessWidget {
             width: inproductscreen ? size.width * 0.5 : size.width * 0.32,
           );
         } else if (product.getrating() == 2) {
-          precacheImage(AssetImage('lib/assets/twostar.jpeg'), context);
+          precacheImage(const AssetImage('lib/assets/twostar.jpeg'), context);
           return Image.asset(
             'lib/assets/twostar.jpeg',
             fit: BoxFit.fill,
@@ -50,7 +50,7 @@ class Ratingwidget extends StatelessWidget {
             width: inproductscreen ? size.width * 0.5 : size.width * 0.32,
           );
         } else if (product.getrating() == 3) {
-          precacheImage(AssetImage('lib/assets/threestar.jpeg'), context);
+          precacheImage(const AssetImage('lib/assets/threestar.jpeg'), context);
           return Image.asset(
             'lib/assets/threestar.jpeg',
             fit: BoxFit.fill,
@@ -58,7 +58,7 @@ class Ratingwidget extends StatelessWidget {
             width: inproductscreen ? size.width * 0.5 : size.width * 0.32,
           );
         } else if (product.getrating() == 4) {
-          precacheImage(AssetImage('lib/assets/fourstar.jpeg'), context);
+          precacheImage(const AssetImage('lib/assets/fourstar.jpeg'), context);
           return Image.asset(
             'lib/assets/fourstar.jpeg',
             fit: BoxFit.fill,
@@ -66,7 +66,7 @@ class Ratingwidget extends StatelessWidget {
             width: inproductscreen ? size.width * 0.5 : size.width * 0.32,
           );
         } else {
-          precacheImage(AssetImage('lib/assets/fivestar.jpeg'), context);
+          precacheImage(const AssetImage('lib/assets/fivestar.jpeg'), context);
           return Image.asset(
             'lib/assets/fivestar.jpeg',
             fit: BoxFit.fill,

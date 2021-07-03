@@ -10,7 +10,7 @@ class Driverhomescreen extends StatefulWidget {
   final Size size;
   final Users userdata;
 
-  Driverhomescreen({@required this.size, @required this.userdata});
+ const Driverhomescreen({@required this.size, @required this.userdata});
 
   @override
   _DriverhomescreenState createState() => _DriverhomescreenState();
@@ -57,11 +57,11 @@ class _DriverhomescreenState extends State<Driverhomescreen> {
                   child: Text(orderlist),
                 )
               : orderlist.length == 0
-                  ? Center(
+                  ?const Center(
                       child: Text('There is no orders'),
                     )
                   : TweenAnimationBuilder(
-                      duration: Duration(milliseconds: 500),
+                      duration:const Duration(milliseconds: 500),
                       tween: Tween(
                           begin: widget.size.height,
                           end: widget.size.height * 0.05),

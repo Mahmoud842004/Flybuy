@@ -6,26 +6,26 @@ class Loginleading extends StatelessWidget {
   final IconData icon;
   final Size size;
 
-  Loginleading.driver({
+ const Loginleading.driver({
     this.label = "Register driver",
     this.icon = Icons.drive_eta,
     @required this.size,
   });
 
-  Loginleading.register({
+ const Loginleading.register({
     this.label = "Register",
     this.icon = Icons.login,
     @required this.size,
   });
 
-  Loginleading.login({
+ const Loginleading.login({
     this.label = "Login",
     this.icon = Icons.login_rounded,
     @required this.size,
   });
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: label == 'Login' ? size.width * 0.3 : size.width * 0.5,
       height: size.height * 0.1,
       child: TextButton.icon(
