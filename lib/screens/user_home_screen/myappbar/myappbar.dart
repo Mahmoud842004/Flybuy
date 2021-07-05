@@ -33,7 +33,7 @@ class Myappbar extends StatelessWidget with PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => Size.fromHeight(size.height * 0.08);
+  Size get preferredSize => Size.fromHeight(size.width>size.height?size.height*0.14:size.height * 0.08);
   @override
   Widget build(BuildContext context) {
     return AppBar(

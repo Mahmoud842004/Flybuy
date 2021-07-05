@@ -124,72 +124,82 @@ class _AppdrawerState extends State<Appdrawer> {
                     .toList(),
               ),
             ),
-            if (widget.isdriver) Container(
-                    margin: EdgeInsets.only(bottom: widget.size.height * 0.009),
-                    child: ListTile(
-                      minLeadingWidth: widget.size.width * 0.1,
-                      onTap: () async {
-                        final newimage = await ImagePicker()
-                            .getImage(source: ImageSource.gallery);
-                        if (newimage.runtimeType != null) {
-                          final image = File(newimage.path);
-                          final result = await Storage()
-                              .putdriverimage(widget.userdata.id, image);
-                          if (result == null) {
-                            Navigator.pushAndRemoveUntil(context,
-                                MaterialPageRoute(
-                              builder: (context) {
-                                return const Wholescreen();
-                              },
-                            ), (route) => false);
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  result.toString(),
-                                ),
-                              ),
-                            );
-                          }
-                        }
-                      },
-                      leading: Icon(Icons.photo_camera,
-                          color: Theme.of(context).primaryColor),
-                      title: Text(
-                        'Change image',
-                        style: TextStyle(
-                          color: Theme.of(context).primaryColor,
-                        ),
-                      ),
-                    ),
-                  ) else const SizedBox.shrink(),
-            if (widget.isdriver) SwitchListTile(
-                    activeTrackColor: Theme.of(context).accentColor,
-                    value: widget.userdata.isavalable,
-                    onChanged: (newvalue) async {
-                      final result = await Database().updateavalabilty(
-                          newvalue: newvalue, userid: widget.userdata.id);
-                      if (result.runtimeType == String) {
+            if (widget.isdriver)
+              Container(
+                margin: EdgeInsets.only(bottom: widget.size.height * 0.009),
+                child: ListTile(
+                  minLeadingWidth: widget.size.width * 0.1,
+                  onTap: () async {
+                    final newimage = await ImagePicker()
+                        .getImage(source: ImageSource.gallery);
+                    if (newimage.runtimeType != null) {
+                      final image = File(newimage.path);
+                      final result = await Storage()
+                          .putdriverimage(widget.userdata.id, image);
+                      if (result == null) {
+                        Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
+                          builder: (context) {
+                            return const Wholescreen();
+                          },
+                        ), (route) => false);
+                      } else {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: result,
+                            content: Text(
+                              result.toString(),
+                            ),
                           ),
                         );
                       }
-                    },
-                    activeColor: Theme.of(context).accentColor,
-                    title: Text(
-                      'Avalable',
-                      style: TextStyle(
-                        color: Theme.of(context).primaryColor,
-                      ),
+                    }
+                  },
+                  leading: Icon(Icons.photo_camera,
+                      color: Theme.of(context).primaryColor),
+                  title: Text(
+                    'Change image',
+                    style: TextStyle(
+                      color: Theme.of(context).primaryColor,
                     ),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  ) else const SizedBox.shrink(),
-            if (widget.isdriver) SizedBox(height: widget.size.height * 0.36) else SizedBox(height: widget.size.height * 0.3),
+                  ),
+                ),
+              )
+            else
+              const SizedBox.shrink(),
+            if (widget.isdriver)
+              SwitchListTile(
+                activeTrackColor: Theme.of(context).accentColor,
+                value: widget.userdata.isavalable,
+                onChanged: (newvalue) async {
+                  final result = await Database().updateavalabilty(
+                      newvalue: newvalue, userid: widget.userdata.id);
+                  if (result.runtimeType == String) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: result,
+                      ),
+                    );
+                  }
+                },
+                activeColor: Theme.of(context).accentColor,
+                title: Text(
+                  'Avalable',
+                  style: TextStyle(
+                    color: Theme.of(context).primaryColor,
+                  ),
+                ),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 20.0),
+              )
+            else
+              const SizedBox.shrink(),
+            if (widget.isdriver)
+              SizedBox(height: widget.size.height * 0.36)
+            else
+              SizedBox(height: widget.size.height * 0.3),
             ListTile(
-              leading: Icon(Icons.input_outlined,
-                  color: Theme.of(context).primaryColor),
+              leading: Icon(
+                Icons.input_outlined,
+                color: Theme.of(context).primaryColor,
+              ),
               onTap: () async {
                 final result = await Auth().signout();
                 if (result.runtimeType == String) {

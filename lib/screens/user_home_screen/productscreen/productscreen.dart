@@ -11,12 +11,14 @@ class Productscreen extends StatefulWidget {
   final Users userdata;
   final List productslist;
   final String imageurl;
- const Productscreen({
+  final bool isvertical;
+  const Productscreen({
     @required this.size,
     @required this.product,
     @required this.userdata,
     @required this.productslist,
     @required this.imageurl,
+    @required this.isvertical,
   });
 
   @override
@@ -53,6 +55,7 @@ class _ProductscreenState extends State<Productscreen> {
                   size: widget.size,
                   product: widget.product,
                   imageurl: widget.imageurl,
+                  isvertical: widget.isvertical,
                 ),
                 const Hometext(text: 'Price', islogin: false),
                 SizedBox(height: widget.size.height * 0.01),

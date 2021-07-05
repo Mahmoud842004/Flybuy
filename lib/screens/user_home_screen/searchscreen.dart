@@ -106,6 +106,7 @@ class _SearchscreenState extends State<Searchscreen> {
                                         userdata: widget.userdata,
                                         productslist: widget.productsdata,
                                         imageurl: null,
+                                        isvertical: false,
                                       );
                                     },
                                   ),

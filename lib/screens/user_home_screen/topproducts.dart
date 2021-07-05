@@ -7,16 +7,17 @@ class Topproducts extends StatefulWidget {
   final Size size;
   final List<Products> productlist;
   final Users userdata;
- const Topproducts(
-      {@required this.size, @required this.productlist, @required this.userdata});
+  const Topproducts(
+      {@required this.size,
+      @required this.productlist,
+      @required this.userdata});
 
   @override
   _TopproductsState createState() => _TopproductsState();
 }
 
 class _TopproductsState extends State<Topproducts> {
-
-    List toplist;
+  List toplist;
   List<Products> gettoplist(List productlist) {
     List<Products> toplist = [];
     for (var i = 0; i < productlist.length; i++) {
@@ -44,7 +45,7 @@ class _TopproductsState extends State<Topproducts> {
             product: product,
             size: widget.size,
             productlist: widget.productlist,
-            userdata:widget.userdata,
+            userdata: widget.userdata,
             hasgesture: true,
           );
         }).toList(),

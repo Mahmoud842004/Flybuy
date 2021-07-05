@@ -45,9 +45,11 @@ class _ProductboxState extends State<Productbox> {
     product = widget.product;
     size = widget.size;
     Storage().getproductimage(product.id).then((value) {
-      setState(() {
-        imageurl = value;
-      });
+      if (mounted) {
+        setState(() {
+          imageurl = value;
+        });
+      }
     });
   }
 
@@ -66,7 +68,7 @@ class _ProductboxState extends State<Productbox> {
               ),
             )
           : Hero(
-              tag: product.id,
+              tag: product.name,
               child: ClipRRect(
                 borderRadius: widget.isvertical
                     ? BorderRadius.zero
@@ -78,12 +80,12 @@ class _ProductboxState extends State<Productbox> {
                   imageurl,
                   filterQuality: FilterQuality.high,
                   cacheHeight: (widget.size.height * 0.2).toInt(),
-                  height: widget.size.height * 0.2,
-                  width:
-                      widget.isvertical ? size.width * 0.6 : size.width * 0.45,
                   cacheWidth: widget.isvertical
                       ? (size.width * 0.6).toInt()
                       : (size.width * 0.45).toInt(),
+                  height: widget.size.height * 0.2,
+                  width:
+                      widget.isvertical ? size.width * 0.6 : size.width * 0.45,
                   fit: BoxFit.fill,
                 ),
               ),
@@ -106,7 +108,7 @@ class _ProductboxState extends State<Productbox> {
                   size: widget.size,
                   userdata: widget.userdata,
                   productslist: widget.productlist,
-                  imageurl: imageurl,
+                  imageurl: imageurl, isvertical: widget.isvertical,
                 );
               },
             ),

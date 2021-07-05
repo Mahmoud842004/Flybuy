@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:fly_buy/models/hint.dart';
-import 'package:fly_buy/screens/login_screens/loginscreen.dart';
 
 class Hintscreen extends StatefulWidget {
- const Hintscreen({@required this.size});
+  const Hintscreen({@required this.size});
   final Size size;
 
   @override
@@ -11,7 +10,9 @@ class Hintscreen extends StatefulWidget {
 }
 
 class _HintscreenState extends State<Hintscreen> {
-  List hintslist = [
+  final PageController controller = PageController();
+
+  final List<Hint> hintslist = const [
     Hint(
         hintorder: 1,
         hint:
@@ -25,80 +26,60 @@ class _HintscreenState extends State<Hintscreen> {
         hint:
             'if you are a driver you have a abilty to recive orders or not by avalable switchbox in the drawer of the app'),
   ];
-  List selectedpoints = [1, 2, 3];
-  Hint selectedhint;
-
-  @override
-  void initState() {
-    super.initState();
-    selectedhint = hintslist[0];
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          if (selectedhint.hintorder == 3) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) {
-                  return Loginscreen(size: widget.size);
-                },
-              ),
-            );
-          } else {
-            setState(() {
-              selectedhint = hintslist[selectedhint.hintorder];
-            });
-          }
-        },
-        backgroundColor: Theme.of(context).primaryColor,
-        child: Icon(
-          Icons.arrow_forward,
-          color: Theme.of(context).primaryColorLight,
-        ),
-      ),
       backgroundColor: Colors.white,
-      body: Center(
-        child: SizedBox(
-          width: widget.size.width,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Text(
-                'Hint ${selectedhint.hintorder.toString()}',
-                style: TextStyle(color: Theme.of(context).primaryColor),
-              ),
-              SizedBox(
-                width: widget.size.width * 0.7,
-                child: Text(
-                  selectedhint.hint,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 25,
-                    color: Theme.of(context).primaryColor,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          PageView(
+            controller: controller,
+            children: hintslist.map((e) {
+              return Center(
+                child: SizedBox(
+                  width: widget.size.width,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Text(
+                        'Hint ${e.hintorder.toString()}',
+                        style: TextStyle(color: Theme.of(context).primaryColor),
+                      ),
+                      SizedBox(
+                        width: widget.size.width * 0.7,
+                        child: Text(
+                          e.hint,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 25,
+                            color: Theme.of(context).primaryColor,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: selectedpoints.map((e) {
-                  return Container(
-                    margin: EdgeInsets.only(right: widget.size.width * 0.05),
-                    child: CircleAvatar(
-                      radius: 5,
-                      backgroundColor: selectedhint.hintorder == e
-                          ? Theme.of(context).primaryColor
-                          : Colors.grey,
-                    ),
-                  );
-                }).toList(),
-              ),
-            ],
+              );
+            }).toList(),
           ),
-        ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: hintslist.map((e) {
+              return Container(
+                margin: EdgeInsets.only(right: widget.size.width * 0.05),
+                child: CircleAvatar(
+                  radius: 5,
+                  backgroundColor: controller.page == e.hintorder - 1
+                      ? Theme.of(context).primaryColor
+                      : Colors.grey,
+                ),
+              );
+            }).toList(),
+          ),
+        ],
       ),
     );
   }

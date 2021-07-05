@@ -7,21 +7,24 @@ class Productimagecontanier extends StatelessWidget {
   final Size size;
   final Products product;
   final String imageurl;
+  final bool isvertical;
   const Productimagecontanier(
-      {@required this.size, @required this.product, @required this.imageurl});
+      {@required this.size, @required this.product, @required this.imageurl,@required this.isvertical});
 
   @override
   Widget build(BuildContext context) {
     if (imageurl != null) {
       return Hero(
-        tag: product.id,
+        tag: product.name,
         child: Image.network(
           imageurl,
           fit: BoxFit.fill,
           width: size.width,
           height: size.height * 0.3,
-          cacheWidth: (size.width).toInt(),
-          cacheHeight: (size.height * 0.3).toInt(),
+          cacheHeight: (size.height * 0.2).toInt(),
+          cacheWidth: isvertical
+              ? (size.width * 0.6).toInt()
+              : (size.width * 0.45).toInt(),
         ),
       );
     } else {
