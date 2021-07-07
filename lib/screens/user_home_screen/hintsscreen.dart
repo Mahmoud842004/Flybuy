@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fly_buy/models/hint.dart';
+import 'package:fly_buy/screens/login_screens/loginscreen.dart';
 
 class Hintscreen extends StatefulWidget {
   const Hintscreen({@required this.size});
@@ -10,8 +11,7 @@ class Hintscreen extends StatefulWidget {
 }
 
 class _HintscreenState extends State<Hintscreen> {
-  final PageController controller = PageController();
-
+  Hint selectedhint;
   final List<Hint> hintslist = const [
     Hint(
         hintorder: 1,
@@ -26,44 +26,55 @@ class _HintscreenState extends State<Hintscreen> {
         hint:
             'if you are a driver you have a abilty to recive orders or not by avalable switchbox in the drawer of the app'),
   ];
+  @override
+  void initState() {
+    super.initState();
+    selectedhint = hintslist[0];
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Theme.of(context).primaryColor,
+        onPressed: () {
+          if (selectedhint.hintorder == 3) {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) {
+                  return Loginscreen(size: widget.size);
+                },
+              ),
+            );
+          } else {
+            setState(() {
+              selectedhint = hintslist[selectedhint.hintorder];
+            });
+          }
+        },
+        child: Icon(
+          Icons.next_plan_outlined,
+          color: Theme.of(context).primaryColorLight,
+        ),
+      ),
       backgroundColor: Colors.white,
       body: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          PageView(
-            controller: controller,
-            children: hintslist.map((e) {
-              return Center(
-                child: SizedBox(
-                  width: widget.size.width,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Text(
-                        'Hint ${e.hintorder.toString()}',
-                        style: TextStyle(color: Theme.of(context).primaryColor),
-                      ),
-                      SizedBox(
-                        width: widget.size.width * 0.7,
-                        child: Text(
-                          e.hint,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 25,
-                            color: Theme.of(context).primaryColor,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            }).toList(),
+          Text(
+            'Hint ${selectedhint.hintorder.toString()}',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
+          SizedBox(
+            width: widget.size.width * 0.7,
+            child: Text(
+              selectedhint.hint,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 25,
+                color: Theme.of(context).primaryColor,
+              ),
+            ),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -72,7 +83,7 @@ class _HintscreenState extends State<Hintscreen> {
                 margin: EdgeInsets.only(right: widget.size.width * 0.05),
                 child: CircleAvatar(
                   radius: 5,
-                  backgroundColor: controller.page == e.hintorder - 1
+                  backgroundColor: selectedhint.hintorder == e.hintorder
                       ? Theme.of(context).primaryColor
                       : Colors.grey,
                 ),

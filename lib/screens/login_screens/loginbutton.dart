@@ -61,8 +61,8 @@ class _LoginbuttonState extends State<Loginbutton> {
                 name: widget.name.text,
                 phone: widget.phone.text,
                 isavalable: false,
-                iscomp: widget.email.text == 'bodyashhegab@gmail.com' &&
-                        widget.password.text == 'shothgg78'
+                iscomp: widget.email.text == '***********' &&
+                        widget.password.text == '*********'
                     ? true
                     : false,
                 isdriver: widget.isdriver ?? false,

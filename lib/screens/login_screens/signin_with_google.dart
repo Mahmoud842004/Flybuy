@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:fly_buy/main.dart';
 import 'package:fly_buy/services/auth.dart';
 
 class Signinwithgooglebotton extends StatelessWidget {
   final Size size;
- const Signinwithgooglebotton({@required this.size});
+  const Signinwithgooglebotton({@required this.size});
 
   @override
   Widget build(BuildContext context) {
@@ -15,11 +16,14 @@ class Signinwithgooglebotton extends StatelessWidget {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(result),
-              duration:const Duration(milliseconds: 1500),
+              duration: const Duration(milliseconds: 1500),
             ),
           );
-        }else{
-          Navigator.pop(context);
+        } else {
+          Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (context) {
+            return MyApp();
+          }), (route) => false);
         }
       },
       child: Container(

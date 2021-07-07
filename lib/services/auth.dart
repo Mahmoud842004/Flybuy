@@ -49,7 +49,8 @@ class Auth {
       await Database().adduser(
         user: Users(
           name: user.displayName,
-          phone: user.phoneNumber,
+          phone: user.phoneNumber??'Please enter phone number',
+          location: null,
           isdriver: false,
           isavalable: false,
           iscomp: false,
