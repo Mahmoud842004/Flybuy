@@ -9,8 +9,7 @@ import 'package:progress_indicators/progress_indicators.dart';
 class Driverhomescreen extends StatefulWidget {
   final Size size;
   final Users userdata;
-
- const Driverhomescreen({@required this.size, @required this.userdata});
+  const Driverhomescreen({@required this.size, @required this.userdata});
 
   @override
   _DriverhomescreenState createState() => _DriverhomescreenState();
@@ -57,11 +56,11 @@ class _DriverhomescreenState extends State<Driverhomescreen> {
                   child: Text(orderlist),
                 )
               : orderlist.length == 0
-                  ?const Center(
+                  ? const Center(
                       child: Text('There is no orders'),
                     )
                   : TweenAnimationBuilder(
-                      duration:const Duration(milliseconds: 500),
+                      duration: const Duration(milliseconds: 500),
                       tween: Tween(
                           begin: widget.size.height,
                           end: widget.size.height * 0.05),

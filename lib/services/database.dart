@@ -73,13 +73,11 @@ class Database {
     await users.doc(uid).set({
       'name': user.name,
       'phone': user.phone,
-      'is driver': user.isdriver,
-      'is comp': user.iscomp,
       'is avalable': user.isavalable,
+      'isdriver': user.isdriver,
+      'iscomp': user.iscomp,
       'orderlist': user.orderlist,
-      'location': user.isdriver
-          ? GeoPoint(user.location.latitude, user.location.longitude)
-          : null,
+      'location': GeoPoint(0.0, 0.0)
     });
   }
 
@@ -122,10 +120,10 @@ class Database {
             id: uid,
             name: event.data()['name'],
             phone: event.data()['phone'],
-            isdriver: event.data()['is driver'],
-            iscomp: event.data()['is comp'],
             isavalable: event.data()['is avalable'],
             orderlist: event.data()['orderlist'],
+            isdriver: event.data()['isdriver'],
+            iscomp: event.data()['iscomp'],
             location: event.data()['location'] == null
                 ? null
                 : LatLng(event.data()['location'].latitude,
@@ -302,7 +300,8 @@ class Database {
     @required List cartlist,
   }) async {
     final userlocation = await location.getLocation();
-    final GeoPoint geoPoint = GeoPoint(userlocation.latitude, userlocation.longitude);
+    final GeoPoint geoPoint =
+        GeoPoint(userlocation.latitude, userlocation.longitude);
     await orders.doc(order.id).set({
       'driverid': order.driverid,
       'username': order.username,
@@ -434,10 +433,10 @@ class Database {
             id: user.id,
             name: user.data()['name'],
             phone: user.data()['phone'],
-            isdriver: user.data()['is driver'],
-            iscomp: user.data()['is comp'],
             isavalable: user.data()['is avalable'],
             orderlist: user.data()['orderlist'],
+            isdriver: user.data()['isdriver'],
+            iscomp: user.data()['iscomp'],
             location: LatLng(
               user.data()['location'].latitude,
               user.data()['location'].longitude,

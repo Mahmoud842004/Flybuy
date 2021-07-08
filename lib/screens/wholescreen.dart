@@ -13,7 +13,7 @@ class Wholescreen extends StatelessWidget {
     if (authprovider == null) {
       return Hintscreen(size: size);
     } else {
-      return Wholehomescreen(size: size);
+      return Wholehomescreen();
     }
   }
 }

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:connectivity/connectivity.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:fly_buy/models/models.dart';
 import 'package:fly_buy/services/database.dart';
 import 'package:fly_buy/services/services.dart';
@@ -37,7 +38,8 @@ class Auth {
       if (connection == ConnectivityResult.none) {
         return 'no internet connection';
       }
-      final GoogleSignInAccount googleSignInAccount = await googleSignIn.signIn();
+      final GoogleSignInAccount googleSignInAccount =
+          await googleSignIn.signIn();
       final GoogleSignInAuthentication googleSignInAuthentication =
           await googleSignInAccount.authentication;
       final AuthCredential credential = GoogleAuthProvider.credential(
@@ -49,11 +51,11 @@ class Auth {
       await Database().adduser(
         user: Users(
           name: user.displayName,
-          phone: user.phoneNumber??'Please enter phone number',
-          location: null,
-          isdriver: false,
-          isavalable: false,
+          phone: user.phoneNumber ?? 'Please enter phone number',
           iscomp: false,
+          isdriver: false,
+          location: null,
+          isavalable: false,
           orderlist: [],
         ),
         uid: user.uid,
@@ -66,7 +68,12 @@ class Auth {
 
   // function to make a new user
 
-  Future newuser(String email, String password, Users users, File file) async {
+  Future newuser({
+    @required String email,
+    @required String password,
+    @required Users users,
+    File file,
+  }) async {
     try {
       final connection = await Connectivity().checkConnectivity();
       if (connection == ConnectivityResult.none) {
@@ -76,11 +83,8 @@ class Auth {
           email: email, password: password);
       final User user = result.user;
       await Database().adduser(user: users, uid: user.uid);
-      if (users.isdriver) {
-        await Storage().putdriverimage(user.uid, file);
-      }
     } catch (e) {
-      return e.message;
+      return e.toString();
     }
   }
 
@@ -111,5 +115,3 @@ class Auth {
     );
   }
 }
-
-

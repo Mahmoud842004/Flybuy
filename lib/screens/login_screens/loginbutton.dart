@@ -1,10 +1,8 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:fly_buy/main.dart';
 import 'package:fly_buy/models/models.dart';
 import 'package:fly_buy/services/services.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class Loginbutton extends StatefulWidget {
   const Loginbutton({
@@ -58,24 +56,20 @@ class _LoginbuttonState extends State<Loginbutton> {
               return;
             }
             users = Users(
-                name: widget.name.text,
-                phone: widget.phone.text,
-                isavalable: false,
-                iscomp: widget.email.text == '***********' &&
-                        widget.password.text == '*********'
-                    ? true
-                    : false,
-                isdriver: widget.isdriver ?? false,
-                orderlist: [],
-                location: widget.isdriver ? const LatLng(0, 0) : null);
+              name: widget.name.text,
+              phone: widget.phone.text,
+              isavalable: false,
+              isdriver: widget.isdriver ? true : false,
+              iscomp: widget.name.text == '***********' ? true : false,
+              orderlist: [],
+            );
             setState(() {
               isloading = true;
             });
             result = await Auth().newuser(
-              widget.email.text,
-              widget.password.text,
-              users,
-              widget.image,
+              email: widget.email.text,
+              password: widget.email.text,
+              users: users,
             );
           }
           if (result.runtimeType == String) {

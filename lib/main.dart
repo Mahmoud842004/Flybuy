@@ -1,8 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:fly_buy/models/models.dart';
 import 'package:fly_buy/screens/wholescreen.dart';
 import 'package:fly_buy/state_mangment/loginimagestate.dart';
 import 'package:provider/provider.dart';
@@ -25,8 +27,8 @@ class MyApp extends StatelessWidget {
     final user = Auth().auth.currentUser;
     return MultiProvider(
       providers: [
-        Provider.value(value: user),
-        StreamProvider.value(value: Database(uid: user?.uid).userstream),
+        Provider<User>.value(value: user),
+        StreamProvider<Users>.value(value: Database(uid: user?.uid).userstream),
         ChangeNotifierProvider<Loginimagestate>.value(value: Loginimagestate()),
       ],
       child: MaterialApp(
