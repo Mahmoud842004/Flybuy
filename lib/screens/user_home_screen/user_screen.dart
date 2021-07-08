@@ -94,7 +94,10 @@ class _UserhomescreenState extends State<Userhomescreen> {
                                 userdata: widget.userdata,
                               ),
                               Seeall(
-                                  size: widget.size, productlist: productsdata),
+                                size: widget.size,
+                                productlist: productsdata,
+                                userdata: widget.userdata,
+                              ),
                               Appdivider(size: widget.size),
                               Hometext(
                                 text: 'Top Products',
