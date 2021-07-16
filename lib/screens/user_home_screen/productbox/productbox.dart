@@ -3,7 +3,6 @@ import 'package:fly_buy/models/models.dart';
 import 'package:fly_buy/screens/user_home_screen/productbox/productboxexport.dart';
 import 'package:fly_buy/screens/user_home_screen/productscreen/productscreen.dart';
 import 'package:fly_buy/services/services.dart';
-import 'package:progress_indicators/progress_indicators.dart';
 
 class Productbox extends StatefulWidget {
   final Size size;
@@ -38,12 +37,14 @@ class _ProductboxState extends State<Productbox> {
   Size size;
   Products product;
   String imageurl;
+  bool isvertical;
 
   @override
   void initState() {
     super.initState();
     product = widget.product;
     size = widget.size;
+    isvertical = widget.isvertical;
     Storage().getproductimage(product.id).then((value) {
       if (mounted) {
         setState(() {
@@ -59,12 +60,10 @@ class _ProductboxState extends State<Productbox> {
           ? Container(
               width: widget.isvertical ? size.width * 0.6 : size.width * 0.45,
               height: widget.size.height * 0.2,
-              child: JumpingDotsProgressIndicator(
-                fontSize: 30,
-                color: Colors.black,
-                numberOfDots: 3,
-                dotSpacing: 3,
-                milliseconds: 300,
+              child: Icon(
+                Icons.shopping_bag_rounded,
+                size: 30.0,
+                color: Theme.of(context).primaryColor,
               ),
             )
           : Hero(
@@ -78,6 +77,27 @@ class _ProductboxState extends State<Productbox> {
                       ),
                 child: Image.network(
                   imageurl,
+                  errorBuilder: (context, widget, _) => Container(
+                    height: size.height * 0.2,
+                    width: isvertical ? size.width * 0.6 : size.width * 0.45,
+                    color: Colors.grey,
+                  ),
+                  loadingBuilder: (context, widget, loadingprogress) {
+                    if (loadingprogress == null) {
+                      return widget;
+                    }
+                    return SizedBox(
+                      height: size.height * 0.2,
+                      width: isvertical ? size.width * 0.6 : size.width * 0.45,
+                      child: Center(
+                        child: Icon(
+                          Icons.shopping_bag_rounded,
+                          size: 30.0,
+                          color: Theme.of(context).primaryColor,
+                        ),
+                      ),
+                    );
+                  },
                   filterQuality: FilterQuality.high,
                   cacheHeight: (widget.size.height * 0.2).toInt(),
                   cacheWidth: widget.isvertical
@@ -108,7 +128,8 @@ class _ProductboxState extends State<Productbox> {
                   size: widget.size,
                   userdata: widget.userdata,
                   productslist: widget.productlist,
-                  imageurl: imageurl, isvertical: widget.isvertical,
+                  imageurl: imageurl,
+                  isvertical: widget.isvertical,
                 );
               },
             ),

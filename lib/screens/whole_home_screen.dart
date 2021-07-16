@@ -23,12 +23,10 @@ class Wholehomescreen extends StatelessWidget {
     } else {
       return Scaffold(
         body: Center(
-          child: SizedBox(
-            child: CircularProgressIndicator(
-              backgroundColor: Colors.grey,
-              valueColor: AlwaysStoppedAnimation(
-                Theme.of(context).primaryColor,
-              ),
+          child: CircularProgressIndicator(
+            backgroundColor: Colors.grey,
+            valueColor: AlwaysStoppedAnimation(
+              Theme.of(context).primaryColor,
             ),
           ),
         ),

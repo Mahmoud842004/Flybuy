@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fly_buy/models/products.dart';
 import 'package:fly_buy/services/services.dart';
-import 'package:progress_indicators/progress_indicators.dart';
 
 class Productimagecontanier extends StatelessWidget {
   final Size size;
@@ -9,7 +8,10 @@ class Productimagecontanier extends StatelessWidget {
   final String imageurl;
   final bool isvertical;
   const Productimagecontanier(
-      {@required this.size, @required this.product, @required this.imageurl,@required this.isvertical});
+      {@required this.size,
+      @required this.product,
+      @required this.imageurl,
+      @required this.isvertical});
 
   @override
   Widget build(BuildContext context) {
@@ -32,27 +34,42 @@ class Productimagecontanier extends StatelessWidget {
         future: Storage().getproductimage(product.id),
         builder: (BuildContext context, AsyncSnapshot snapshot) {
           if (snapshot.hasData) {
-            return Hero(
-              tag: product.id,
-              child: Image.network(
-                snapshot.data,
-                fit: BoxFit.fill,
-                width: size.width,
+            return Image.network(
+              snapshot.data,
+              errorBuilder: (context, widget, _) => Container(
                 height: size.height * 0.3,
-                cacheWidth: (size.width).toInt(),
-                cacheHeight: (size.height * 0.3).toInt(),
+                width: size.width,
+                color: Colors.grey,
               ),
+              loadingBuilder: (context, widget, loadingprogress) {
+                if (loadingprogress == null) {
+                  return widget;
+                }
+                return SizedBox(
+                  height: size.height * 0.3,
+                  width: size.width,
+                  child: Center(
+                    child: Icon(
+                      Icons.shopping_bag_rounded,
+                      size: 30.0,
+                      color: Theme.of(context).primaryColor,
+                    ),
+                  ),
+                );
+              },
+              fit: BoxFit.fill,
+              width: size.width,
+              height: size.height * 0.3,
+              cacheWidth: (size.width).toInt(),
+              cacheHeight: (size.height * 0.3).toInt(),
             );
           } else {
             return Container(
               width: size.width,
               height: size.height * 0.3,
-              child: JumpingDotsProgressIndicator(
-                fontSize: 30,
-                color: Colors.black,
-                numberOfDots: 3,
-                dotSpacing: 3,
-                milliseconds: 300,
+              child: Icon(
+                Icons.shopping_bag_rounded,
+                color: Theme.of(context).primaryColor,
               ),
             );
           }

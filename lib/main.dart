@@ -8,7 +8,6 @@ import 'package:fly_buy/models/models.dart';
 import 'package:fly_buy/screens/wholescreen.dart';
 import 'package:fly_buy/state_mangment/loginimagestate.dart';
 import 'package:provider/provider.dart';
-
 import 'services/services.dart';
 
 void main(List<String> args) async {
