@@ -72,7 +72,7 @@ class Auth {
     @required String email,
     @required String password,
     @required Users users,
-    File file,
+    @required File file,
   }) async {
     try {
       final connection = await Connectivity().checkConnectivity();
@@ -83,6 +83,9 @@ class Auth {
           email: email, password: password);
       final User user = result.user;
       await Database().adduser(user: users, uid: user.uid);
+      if (users.isdriver) {
+        await Storage().putdriverimage(user.uid, file);
+      }
     } catch (e) {
       return e.toString();
     }

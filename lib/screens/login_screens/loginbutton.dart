@@ -70,6 +70,7 @@ class _LoginbuttonState extends State<Loginbutton> {
               email: widget.email.text,
               password: widget.email.text,
               users: users,
+              file: widget.image,
             );
           }
           if (result.runtimeType == String) {
